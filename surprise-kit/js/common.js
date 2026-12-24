@@ -148,7 +148,9 @@
         return Promise.resolve();
       }
       return S.Api.getMessages().then(r => {
-        if (r && r.ok && Array.isArray(r.messages)) Inbox.set(r.messages.filter(m => m.direction === "to-her" && !m.readAt).length);
+        if (!r || !r.ok || !Array.isArray(r.messages)) return;
+        Inbox.set(r.messages.filter(m => m.direction === "to-her" && !m.readAt).length);
+        document.dispatchEvent(new CustomEvent("surprise:mail", { detail: r.messages }));   // js/present.js listens
       });
     }
   };

@@ -1,16 +1,43 @@
-// A letter, played like the opening of a film (#cine in inbox.html): the room goes dark behind two black bars, a
+// A letter, played like the opening of a film (#cine, made here so any page can play one): the room goes dark behind two black bars, a
 // title card, then the paper comes up into the light and the words fade up one after another, like subtitles.
-// js/inbox.js plays it the first time she opens a new letter, and whenever she asks to see one again.
+// js/inbox.js plays it the first time she opens a new letter, and whenever she asks to see one again; at christmas
+// js/present.js plays it wherever she is.
 // A click, Space or Enter shows all the words at once; Escape or the close button ends it. Under reduced motion it is
 // simply the letter on a dark screen, all at once.
 // Classic script; needs js/config.js and js/common.js first. Gives Surprise.Cinema.play({ date, paras, note }),
-// which resolves once she has closed it.
+// which resolves once she has closed it, and .split(body), his words as the paragraphs it takes.
 (function () {
   const S = window.Surprise;
   const $ = id => document.getElementById(id);
-  const box = $("cine");
-  // no dialog (an older inbox.html still cached), no film: js/inbox.js then simply shows the letter, as it always did
-  if (!S || !box || typeof box.showModal !== "function") return;
+  // a browser without dialogs, no film: js/inbox.js then simply shows the letter, as it always did
+  if (!S || typeof HTMLDialogElement !== "function") return;
+  let box = $("cine");   // already there only if an older inbox.html is still cached
+  if (!box) {
+    box = document.createElement("dialog");
+    box.className = "cine"; box.id = "cine";
+    // .cine-me is me, holding the flowers out to her, face to face: once the paper is up I come up from behind the
+    // bottom bar beside it. The same drawing that brings the first letter on memories.html.
+    box.innerHTML = `
+    <div class="cine-dark" aria-hidden="true"></div>
+    <div class="cine-light" aria-hidden="true"></div>
+    <p class="cine-card" aria-hidden="true"><span class="cine-card-small" id="cine-card-small"></span><span class="cine-card-big" id="cine-card-big"></span></p>
+    <article class="cine-paper" id="cine-paper" tabindex="0">
+      <p class="mb-date" id="cine-date"></p>
+      <div class="mb-body cine-body" id="cine-body"></div>
+    </article>
+    <div class="cine-me">
+      <img class="cine-me-img" id="cine-me" src="assets/me/me-shy.webp" alt="" loading="lazy" width="196" height="348">
+      <span class="cine-me-heart" aria-hidden="true"></span><span class="cine-me-heart" aria-hidden="true"></span><span class="cine-me-heart" aria-hidden="true"></span>
+    </div>
+    <div class="cine-bar cine-bar-top" aria-hidden="true"></div>
+    <div class="cine-bar cine-bar-bot" aria-hidden="true"></div>
+    <div class="cine-foot">
+      <p class="cine-hint" id="cine-hint" aria-hidden="true"></p>
+      <button class="cine-close" id="cine-close" type="button"></button>
+    </div>
+    <div class="cine-grain" aria-hidden="true"></div>`;
+    document.body.appendChild(box);
+  }
   const C = (S.CONFIG && S.CONFIG.cinema) || {};
   const paper = $("cine-paper"), date = $("cine-date"), words = $("cine-body"), close = $("cine-close");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -123,5 +150,8 @@
     showAll();
   });
 
-  S.Cinema = { play };
+  // his letter as paragraphs: split at the blank lines
+  const split = body => String(body || "").split(/\n[ \t]*\n/).map(s => s.replace(/^\n+|\s+$/g, "")).filter(Boolean);
+
+  S.Cinema = { play, split };
 })();

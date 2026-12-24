@@ -2,9 +2,6 @@
 // Each picture below is rows of letters, one letter a square, "." left empty; the letters' colours are in style.css
 // ("the garden", .q-*), so both themes come for free. Classic script. Constant markup only - nothing she typed goes in.
 (function () {
-  const box = document.getElementById("pf-garden");
-  if (!box) return;
-
   // a sheet of squared paper: colour squares on it, then each colour becomes one shape in an <svg>
   function sheet(w, h) {
     const sq = new Array(w * h).fill("");
@@ -29,7 +26,10 @@
     };
     return { w, h, put, fill, art, svg };
   }
-  window.Surprise.sheet = sheet;   // js/christmas.js draws on it too
+  window.Surprise.sheet = sheet;   // js/christmas.js and js/present.js draw on it too
+
+  const box = document.getElementById("pf-garden");
+  if (!box) return;
 
   const FLOWERS = {
     rose: ["....ppppppp....", "..ppPPPPPPPpp..", ".pPPPrrrrrPPPp.", ".pPrrPPPPPrrPp.", "pPPrPPrrrPPrPPp", "pPrPPrPPPrPPrPp", "pPrPPrPrrrPPrPp", "pPrPPPrrPPPrPPp", "pPPrPPPPPPrPPPp", ".pPPrrrrrrPPPp.", ".ppPPPPPPPPPpp.", "...pppppppp...."],

@@ -399,6 +399,9 @@ const CONFIG = {
   cinema: {
     sealed: "A new letter, sealed for you",   // on the sheet while a new letter waits
     tapHint: "tap the seal",                   // small, under that
+    present: "a present for you",              // christmas only: under the present that pops up with a new letter in it
+    presentHint: "tap to open it",             // small, under that
+    presentLater: "later",                     // the small button that puts it away until her next visit
     openSeal: "Open the seal",                 // not shown: the seal button's name, read out
     replay: "play it again",                   // on every letter she has read, love note included
     card: "a letter for you",                  // the title card, big, under the date

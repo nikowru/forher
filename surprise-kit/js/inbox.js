@@ -133,8 +133,7 @@
   }
 
   // ---- the film (js/cinema.js): the words of a letter as paragraphs, the love note's own or his split at blank lines ----
-  const paras = m => m.first ? NOTE.slice()
-    : String(m.body || "").split(/\n[ \t]*\n/).map(s => s.replace(/^\n+|\s+$/g, "")).filter(Boolean);
+  const paras = m => m.first ? NOTE.slice() : cine.split(m.body);
   const play = m => cine.play({ date: m.first ? T.firstLetter : long(m.created), paras: paras(m), note: !!m.first });
   // her tap on the seal: it cracks, the flap lifts, the letter starts to come out, and then the film. The songs start on
   // the tap itself, because a browser only allows sound straight after one.
@@ -198,5 +197,8 @@
     const keep = touched && find(openId) ? openId : null; // she already chose one: leave it open
     paintStack();
     open(keep || pick(), false);
+    // christmas: a letter she has not opened comes to her in a present, over the page (js/present.js)
+    const fresh = mail.find(m => !m.readAt);
+    if (fresh && S.Present) S.Present.offer(fresh, { tap: () => { if (songs && isNewest(fresh)) songs.start(); }, open: () => { touched = true; open(fresh.id, true); } });
   });
 })();
