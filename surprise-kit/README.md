@@ -22,10 +22,16 @@ She moves through them in order, and each one unlocks the next. Opening one earl
 |---|---|
 | `style.css` | All styling for every page. Both color themes are CSS variables at the top. |
 | `js/config.js` | **Edit wording here.** The `CONFIG` block, plus the `ICONS` and `MOODS` lists, the Spotify playlist link and the No-button tunables. |
-| `js/common.js` | Shared behavior: storage, progress and page guards, music across pages, the header and footer, page fades, `?reset=1` |
+| `js/common.js` | Shared behavior: storage, progress and page guards, music across pages, the header and footer, page fades and page turns, the flowers she plants and the petals that follow her pointer, the red cursor, the pen doodles that draw themselves, `?reset=1` |
+| `js/turn.js` | What has to be settled before a page first draws: her light or dark theme (or a dark page flashes light), and switching the page turns on. Goes first in every page's `<head>`. |
+| `js/desk.js` | The background: the flower print, the bouquets in the corners, the stamps, postmarks and paper scraps. Goes first in every page's `<body>`. Colours, sizes and places are in `style.css` under "the desk". |
+| `js/motion.js` | The small motions: header letters that roll over, buttons that fill from where her pointer came in, the marker that slides to what she picked, the ring round the cursor, the press, and the send button that turns into a tick. Also fetches the next page as she reaches for it. Takes its cue from the page, so no page has to know about it. |
+| `js/cinema.js` | Plays a letter like the opening of a film, in her inbox: the first time she opens a new one, and on "play it again". Once the paper is up, the pixel me (`assets/me/me-shy.webp`) comes up beside it holding the flowers |
+| `js/garden.js` | The pixel garden at the foot of her profile. Each flower, the jar and the hearts are drawn as rows of letters, one letter a square; what colour a letter is, and how big a square is (`--u`), is in `style.css` under "the garden". The words on the jar are in `js/config.js`. |
+| `js/christmas.js` | Christmas on her profile: the lights, the snow, the hats, the trees and the words under the picture. The words are `christmas` in the `profile` part of `js/config.js`; make them `""` after the holidays and all of it goes away. |
 | `js/api.js` | Every read and write goes through here. Blank URL = it all stays in her browser; URL set = the Sheet is the only store. |
 | `js/nodge.js` | The dodging "No" button |
-| `js/signup.js`, `js/login.js`, `js/proposal.js`, `js/letter.js`, `js/memories.js`, `js/inbox.js` | One file per page, loaded only by that page |
+| `js/signup.js`, `js/login.js`, `js/proposal.js`, `js/letter.js`, `js/memories.js`, `js/inbox.js`, `js/profile.js` | One file per page, loaded only by that page. `js/profile.js` also runs her card's polaroid stack, the days-of-us counter, the "my why" jar and the record player (`CONFIG.recordSongs`) |
 | `clips.json` | Fallback clip list, used if the Memories sheet isn't set up (or its fetch fails) |
 | `assets/icons/` | Icon images for the sign-up "choose an icon" step |
 | `SPOTIFY_PLAYLIST` (in `js/config.js`) | Your playlist, shown in the music panel — see "Music" below |
@@ -35,7 +41,7 @@ She moves through them in order, and each one unlocks the next. Opening one earl
 | `robots.txt` | Asks search engines to stay away |
 | `docs/` | `PRD.md` (the spec) and `board.md` (task board) |
 
-Each page loads `js/config.js`, then `js/common.js`, then `js/api.js`, then its own file. They're ordinary scripts sharing one `Surprise` object — deliberately not ES modules, so the pages still work when opened straight from a folder.
+Each page loads `js/turn.js` in its `<head>` and `js/desk.js` at the top of its `<body>`, then `js/config.js`, `js/common.js`, `js/motion.js`, `js/api.js`, and then its own file. They're ordinary scripts sharing one `Surprise` object — deliberately not ES modules, so the pages still work when opened straight from a folder.
 
 ## Run it locally
 

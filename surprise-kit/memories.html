@@ -8,13 +8,16 @@
 <title>Our memories</title>
 <!-- Documented exception: assets/favicon.svg can't read CSS variables, so it uses approved palette hexes directly. -->
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="js/turn.js"></script>
+<!-- show the page once it has all arrived, desk and all, so a page turn never lands on a bare one -->
+<link rel="expect" href="#air" blocking="render">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="site">
+<script src="js/desk.js"></script>
 <header class="site-header" id="site-header">
   <p class="hdr-brand" id="brand"></p>
   <nav class="hdr-nav" aria-label="Pages">
@@ -31,6 +34,7 @@
   <section class="gallery" id="gallery" aria-labelledby="g-title">
     <header class="g-head">
       <h2 id="g-title" tabindex="-1"></h2>
+      <span class="dd g-dd" data-doodle="swash" aria-hidden="true"></span>
       <p class="g-sub" id="g-sub"></p>
     </header>
     <div class="tabs" id="tabs" role="tablist"></div>
@@ -63,7 +67,7 @@
      js/letter.js mounts this; with the reply already saved it never shows at all. -->
 <div class="letter-over" id="letter-over" hidden>
   <!-- me, arriving beside the paper with the flowers once the letter has settled (js/letter.js places it) -->
-  <img class="me-arrive" id="me-arrive" src="assets/me/me-shy.png" alt="" width="196" height="348" hidden>
+  <img class="me-arrive" id="me-arrive" src="assets/me/me-shy.webp" alt="" width="196" height="348" hidden>
   <section class="stage" id="stage">
     <h1 id="title"></h1>
     <div class="scene" id="scene">
@@ -104,6 +108,7 @@
 <div id="air" aria-hidden="true"></div>
 <script src="js/config.js" defer></script>
 <script src="js/common.js" defer></script>
+<script src="js/motion.js" defer></script>
 <script src="js/api.js" defer></script>
 <script src="js/memories.js" defer></script>
 <script src="js/letter.js" defer></script>

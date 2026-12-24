@@ -8,16 +8,16 @@
 <title></title>
 <!-- Documented exception: assets/favicon.svg can't read CSS variables, so it uses approved palette hexes directly. -->
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="js/turn.js"></script>
+<!-- show the page once it has all arrived, desk and all, so a page turn never lands on a bare one -->
+<link rel="expect" href="#air" blocking="render">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<!-- Phase 3.1 S2: sign-up-only typography (Dancing Script for .su-title, Quicksand for
-     labels/inputs/buttons/track names) - added alongside the link above, which still serves
-     Pinyon Script/Cormorant Garamond to every other screen; nothing here replaces that link. -->
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="hearts">
+<script src="js/desk.js"></script>
 <section class="signup" id="signup" aria-labelledby="su-title">
   <div class="su-card">
     <h1 class="su-title" id="su-title"></h1>
@@ -54,6 +54,7 @@
 <button class="theme" id="theme"></button>
 <script src="js/config.js" defer></script>
 <script src="js/common.js" defer></script>
+<script src="js/motion.js" defer></script>
 <script src="js/api.js" defer></script>
 <script src="js/signup.js" defer></script>
 </body>

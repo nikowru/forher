@@ -55,7 +55,7 @@ const PR_NO_DAMPING = 4.2;       // [2.5-6] higher = No settles sooner after a f
 
 // ---- Edit all wording here ----
 const CONFIG = {
-  pageTitle: "Space for my aki/baby", // the browser tab
+  pageTitle: "Space for my aki/baby/futurewife/babi/bb/babe/duo", // the browser tab
   heading: "Would You Like To Open?",
   hint: "A little something for you",
   // The love note, one line per entry. It is set like real stationery, so the SHAPE matters: the first entry is
@@ -83,7 +83,7 @@ const CONFIG = {
   button: "Continue",               // under the open letter: puts it away into her inbox and opens the rest of the site
   // the clips and collection names live in clips.json
   gallery: {
-    title: "Our memory album (aka the clips)",
+    title: "Our memory album (aka clips natin together)",
     sub: "Pick a slot to play a memory",
     all: "All",
     empty: "Nothing in here yet.",
@@ -111,7 +111,7 @@ const CONFIG = {
     line1: "hi {name},",
     line2: "will you be my wife one day and be my forever?",
     cheeky: "are you sure, {name}?",
-    confirm: "sabi q na yes ihh, kinikilig na nmn si baby.",
+    confirm: "sabi q na yes ihh, mwhihihihihi.",
     yes: "Yes",
     no: "No",
     useUsername: false,   // false = use nameWord ("baby"); true = use the username she chose at sign-up
@@ -219,7 +219,7 @@ const CONFIG = {
       secret: "And our secret word, please?"
     },
     // ONE message for a wrong username or a wrong word: never say which was wrong
-    wrong: "Hmm, that does not look right. Try again, sweetheart?",
+    wrong: "Hmm, that does not look right. Try again, baee?",
     network: "Something went wrong on my side. Try once more in a moment?",
     // too many wrong tries in a row: the server pauses logins for a few minutes (kind, and says nothing about which part was wrong)
     locked: "Too many tries for now. Give it a few minutes and try again, sweetheart?",
@@ -245,11 +245,11 @@ const CONFIG = {
   // by a screen reader and never shown, because the sentence already says what the value is.
   profile: {
     nameLabel: "your name",                // not shown: her name is the letter's salutation
-    nameChange: "change it",
+    nameChange: "change it?",
     moodLabel: "feeling right now",        // not shown
     moodLead: "Today you are feeling",     // ... her mood gif ... "soft" ...
     moodTail: ".",
-    moodChange: "change it",
+    moodChange: "ano mood ni baby today",
     secretLabel: "our secret word",        // not shown
     secretLead: "Our word is",
     secretTail: ".",
@@ -257,7 +257,7 @@ const CONFIG = {
     secretHide: "hide it",
     // Replaces that whole line on a device that was never told to remember her, so write it as a
     // full sentence: secretLead and secretTail are hidden when this one is used.
-    secretUnknown: "Our word is one that only you know.",
+    secretUnknown: "only something we know",
     secretChange: "change our word",
     secretNew: "the new word",
     secretSave: "save it",
@@ -266,24 +266,59 @@ const CONFIG = {
     rankLabel: "valorant",                 // not shown
     // The game is named in the words, not left to the icon: rankIcon is optional and the sentence
     // has to still say what the rank is a rank in when the file is missing or blanked.
-    rankLead: "In Valorant you are",
+    rankLead: "currently ur rank is",
     rank: "Gold 2",                        // edit freely; rankIcon may be left blank
     rankTail: ".",
-    rankIcon: "assets/profile/rankgold2.png",
+    rankIcon: "assets/profile/rankgold2.webp",
     playlistLabel: "And this is what you have had on repeat:",  // the line that introduces the embed
-    playlistTitle: "your playlist",        // not shown: the embed's accessible name
     usLabel: "the two of us",              // not shown: the accessible name of the pixel drawing
-    usCaption: "for you, always",
-    sinceLabel: "yours since",             // ... + the date her account was made, as the letter's date
-    sign: "— me",                          // signed at the foot
+    sinceLabel: "always been urs",             // ... + the date her account was made, as the letter's date
+    // ---- her prints: a little stack of polaroids. The first is on top; tapping the top one sends it
+    // to the back. One photo = a single print that does not move.
+    photos: ["assets/profile/her-1.jpg", "assets/profile/her-2.jpg"],
+    photosNext: "show the next photo",     // not shown: the stack's accessible name
+    photosHint: "tap me",                  // the little handwritten note beside the stack
+    // ---- the counter: the day we became us, as YYYY-MM-DD. Leave it "" and there is no counter.
+    usSince: "2026-09-24",
+    daysUnit: "days of us",                // under the big number
+    daysUnitOne: "day of us",              // ... when it is exactly one
+    daysNote: "since {date}, and counting until i marry you baby",  // {date} = usSince, written out
+    daysClock: ["hr", "min", "sec"],       // the small line that ticks under it
+    // ---- my why: a jar of folded notes. Each tap pulls one out; all of them come out before any
+    // comes round again. Write your own - these are placeholders until you do. Empty list = no jar.
+    whyTitle: "my whys",
+    whyTap: "pull a note out of the jar",  // not shown: the jar's accessible name
+    whyClose: "fold it back",              // not shown: the note's close button
+    whyNotes: [
+      "it's always fun with you baby, ur jokes, humor, giggles. i always look forward to do something together with you",
+      "u always care for me baby.",
+      "CUTEEE NG TAWA MO BABY LAGI ARGHHHHHHHHHHHHH",
+      "u calling me baby, kakilig lagiiii even if we grow old kikiligin parin aq",
+      "URRR SOOOO FUNNNYYYYYYYYYYYYYYYYYYYYY BABYY, da best humor ever",
+      "galing magvalooo ng baby ko",
+      "considerate ka lagi sakin babyy, thank uuu",
+      "ur soo prettyyy, i hate na u call urself catfish when in fact downbad na downbad ako sa'yo baby",
+      "being with you never feels boring. kahit simpleng kwentuhan lang natin or random kalokohan baby, u always find a way to make my day better.",
+      "you make me feel appreciated in ways i didn't even know i needed. thank u for making me feel loved, baby.",
+      "i hope u see yourself through my eyes even just once, baby. maybe then you'd understand why i find so many reasons to fall in love with you every single day."
+    ],
+    recordPlay: "play the record",         // not shown: the record and its round button, while it is still
+    recordPause: "pause the record",       // not shown: ...while it plays
+    recordPrev: "the song before",         // not shown
+    recordNext: "the next song",           // not shown
+    recordIdle: "tap the record",          // over the song's name before it plays (its name comes from the file's)
+    recordNow: "now playing",              // ...while it plays
     saving: "saving...",
     saveFailed: "that did not save. try once more?",
     editName: "change your name",
-    nameTooShort: "a name, please?"
+    nameTooShort: "a name, please?",
+    // ---- christmas: the words under our picture at the bottom. Blank ("") takes all of christmas off the page:
+    // the lights, the snow, the hats, the trees.
+    christmas: "Merry Christmas babyy kooo, i love you so much"
   },
   // phone-style notification on the letter page (js/letter.js), shown once during the first-time intro
   notify: {
-    text: "uy may love note!",
+    text: "uy may lob letter!",
     delayMs: 2000,       // after the page opens: the letter has landed (2s fall) and the decorations have unfolded
     durationMs: 4500,    // shown this long, then it dismisses itself (clicking it dismisses sooner)
     // OPTIONAL sound, played quietly with the notification. Blank = nothing is requested, nothing plays (no 404).
@@ -325,6 +360,22 @@ const CONFIG = {
     play: "Play the songs",
     pause: "Pause the songs"
   },
+  // The songs on the record player on her profile (js/profile.js): the songs saved in assets/music, in this order.
+  // Same player and same rules as inboxSongs, but no header button: the record is the button. The name under the
+  // record is the file's name, so "last-night-on-earth.mp3" shows as "Last Night On Earth". files: [] = no record.
+  recordSongs: {
+    files: [
+      "assets/music/last-night-on-earth.mp3",
+      "assets/music/all-i-need-to-hear.mp3",
+      "assets/music/seasons.mp3",
+      "assets/music/love.mp3",
+      "assets/music/The Only Exception.mp3"
+    ],
+    shuffle: false,
+    volume: 0.5,
+    fadeInMs: 1500,
+    fadeOutMs: 800
+  },
   // Her reply to the love note, for an account that wrote one before the letter stopped asking: it is shown under
   // the love note in her inbox. New letters have no reply on them - she writes to you from her card instead.
   reply: {
@@ -341,6 +392,19 @@ const CONFIG = {
     firstLetter: "the first one",                // stands in for a date on the love note
     checking: "checking for new letters...",
     offline: "Couldn't check for new letters just now. The ones you have are all here."
+  },
+  // A letter played like the opening of a film (js/cinema.js, in her inbox): the room goes dark, black bars slide in,
+  // a title card (the letter's date over `card`), then the paper comes up into the light and the words fade up one by
+  // one. It plays the first time she opens a new letter (she taps its seal), and whenever she presses `replay`.
+  cinema: {
+    sealed: "A new letter, sealed for you",   // on the sheet while a new letter waits
+    tapHint: "tap the seal",                   // small, under that
+    openSeal: "Open the seal",                 // not shown: the seal button's name, read out
+    replay: "play it again",                   // on every letter she has read, love note included
+    card: "a letter for you",                  // the title card, big, under the date
+    skip: "tap to show it all",                // in the bottom bar while the words are coming up
+    close: "close",                            // ends the film (Escape does too)
+    label: "Your letter"                       // not shown: the film's name, read out
   },
   // the form to write to you, under her card on profile.html. You stand beside it - waiting while she writes,
   // glad once she has sent it.

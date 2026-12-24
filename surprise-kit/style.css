@@ -28,17 +28,17 @@
  --el:#6b7280;--eb:#d1d5db;--btn:#374151;--btn-text:#f3f4f6;--speck:#d1d5db;--petal:#d1d5db;
  --fl-head:#d1d5db;--fl-stem:#6b7280;--fl-tape:#6b7280;--bk1:#6b7280;--bk2:#d1d5db;--bk3:#374151;
  --slot:color-mix(in srgb,#374151,#6b7280 35%);--slot-ink:#f3f4f6;--slot-muted:#d1d5db;--slot-edge:#6b7280;--tab:transparent;--tab-ink:#f3f4f6;--tab-on:#f3f4f6;--tab-on-ink:#374151;--accent:#d1d5db;--bevel:rgba(243,244,246,.12);--backdrop:rgba(17,24,39,.85);
- --ring-page:#f3f4f6;--ring-paper:#111827;--ring-in:#f3f4f6;--ring-out:#111827;--label:transparent;--label-sh:none;--theme-bg:transparent;--vig:.38;--glass:color-mix(in srgb,var(--paper) 15%,transparent);--glass-hi:color-mix(in srgb,var(--paper) 26%,transparent);--glass-edge:color-mix(in srgb,var(--paper) 38%,transparent);--glass-sheen:color-mix(in srgb,var(--paper) 30%,transparent);color-scheme:dark}
+ --ring-page:#f3f4f6;--ring-paper:#111827;--ring-in:#f3f4f6;--ring-out:#111827;--label:color-mix(in srgb,var(--bg) 80%,transparent);--label-sh:none;--theme-bg:transparent;--vig:.38;--glass:color-mix(in srgb,var(--paper) 15%,transparent);--glass-hi:color-mix(in srgb,var(--paper) 26%,transparent);--glass-edge:color-mix(in srgb,var(--paper) 38%,transparent);--glass-sheen:color-mix(in srgb,var(--paper) 30%,transparent);color-scheme:dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#374151;--bg-hi:color-mix(in srgb,#374151,#6b7280 30%);--head:#f3f4f6;--hint:#d1d5db;--ink:#374151;--paper:#f3f4f6;--rule:rgba(55,65,81,.2);
  --sh:17,24,39;--glow:rgba(209,213,219,.16);--env1:#d1d5db;--env2:#6b7280;--flap1:#d1d5db;--flap2:#9ca3af;--flap3:#6b7280;
  --el:#6b7280;--eb:#d1d5db;--btn:#374151;--btn-text:#f3f4f6;--speck:#d1d5db;--petal:#d1d5db;
  --fl-head:#d1d5db;--fl-stem:#6b7280;--fl-tape:#6b7280;--bk1:#6b7280;--bk2:#d1d5db;--bk3:#374151;
  --slot:color-mix(in srgb,#374151,#6b7280 35%);--slot-ink:#f3f4f6;--slot-muted:#d1d5db;--slot-edge:#6b7280;--tab:transparent;--tab-ink:#f3f4f6;--tab-on:#f3f4f6;--tab-on-ink:#374151;--accent:#d1d5db;--bevel:rgba(243,244,246,.12);--backdrop:rgba(17,24,39,.85);
- --ring-page:#f3f4f6;--ring-paper:#111827;--ring-in:#f3f4f6;--ring-out:#111827;--label:transparent;--label-sh:none;--theme-bg:transparent;--vig:.38;--glass:color-mix(in srgb,var(--paper) 15%,transparent);--glass-hi:color-mix(in srgb,var(--paper) 26%,transparent);--glass-edge:color-mix(in srgb,var(--paper) 38%,transparent);--glass-sheen:color-mix(in srgb,var(--paper) 30%,transparent);color-scheme:dark}}
+ --ring-page:#f3f4f6;--ring-paper:#111827;--ring-in:#f3f4f6;--ring-out:#111827;--label:color-mix(in srgb,var(--bg) 80%,transparent);--label-sh:none;--theme-bg:transparent;--vig:.38;--glass:color-mix(in srgb,var(--paper) 15%,transparent);--glass-hi:color-mix(in srgb,var(--paper) 26%,transparent);--glass-edge:color-mix(in srgb,var(--paper) 38%,transparent);--glass-sheen:color-mix(in srgb,var(--paper) 30%,transparent);color-scheme:dark}}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 35%,var(--bg-hi),var(--bg) 70%),var(--bg);overflow:hidden;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif}
 /* paper grain + vignette */
-body::before{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.16;mix-blend-mode:multiply;
+body::before{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.09;
  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .25 0 0 0 0 .3 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 body::after{content:"";position:fixed;inset:0;z-index:29;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(var(--sh),var(--vig)))}
 /* focus rings: one rule, the colour follows the surface the control sits on */
@@ -318,10 +318,8 @@ html:has(.player[open]){overflow:hidden}
  background:radial-gradient(ellipse at 50% 35%,var(--bg-hi),var(--bg) 70%),var(--bg)}
 @supports (align-items:safe center){.signup{align-items:safe center;justify-content:safe center}}
 .su-card{width:min(1120px,96vw);max-width:1160px;box-sizing:border-box;margin:auto;padding:clamp(1.4rem,3vw,2.2rem) clamp(1.3rem,4vw,2.6rem);
- display:flex;flex-direction:column;gap:1rem;border-radius:22px;
- /* a faint sheen down the card so the paper catches light rather than sitting flat */
- background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 100%,transparent),var(--paper) 42%),var(--paper);
- border:1px solid color-mix(in srgb,var(--btn) 12%,transparent);
+ display:flex;flex-direction:column;gap:1rem;border-radius:6px;
+ --sheet:var(--paper);--air-b:color-mix(in srgb,var(--btn) 82%,var(--paper));   /* the airmail edge itself is set with the gate's envelope */
  box-shadow:0 26px 50px -16px rgba(var(--sh),.5),0 4px 10px rgba(var(--sh),.22),inset 0 1px 0 color-mix(in srgb,var(--paper) 70%,transparent)}
 .su-card :focus-visible{--ring:var(--ring-paper)}
 /* Dancing Script is scoped to this title and #su-final-q only (D-title-font-scope reading (a)) -
@@ -707,6 +705,27 @@ body.site{height:auto;min-height:100%;overflow:visible;display:flex;flex-directi
 .mb-sheet.is-turning{animation:mb-turn .45s cubic-bezier(.22,.61,.36,1)}
 @keyframes mb-turn{from{opacity:0;transform:translate3d(0,10px,0)}}
 .mb-date{margin:0 0 1.2rem;text-align:right;font:italic 500 1.05rem/1.3 'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+/* the sheet's top line: "play it again" on the left, the date on the right */
+.mb-sheet-top{display:flex;align-items:center;justify-content:flex-end;gap:1rem;margin:0 0 1.2rem}
+.mb-sheet-top .mb-date{margin:0}
+.mb-replay{margin-right:auto;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 1rem;cursor:pointer;
+ border:1px solid color-mix(in srgb,var(--btn) 28%,transparent);border-radius:999px;
+ background:color-mix(in srgb,var(--btn) 7%,transparent);color:var(--btn);font:600 .84rem/1 'Quicksand',sans-serif;
+ transition:background-color .18s ease,border-color .18s ease}
+.mb-replay::before{content:"\25B6";font-size:.7em}
+.mb-replay:hover{background:color-mix(in srgb,var(--btn) 14%,transparent);border-color:color-mix(in srgb,var(--btn) 45%,transparent)}
+/* a new letter, still sealed: the envelope's own wax seal, big, breathing, waiting for her tap */
+.mb-sealed{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;min-height:15rem;text-align:center}
+.mb-bigseal{width:78px;height:78px;padding:0;border:0;cursor:pointer;border-radius:52% 48% 50% 50%/50% 52% 48% 50%;
+ background:radial-gradient(circle at 50% 50%,transparent 46%,var(--seal-rim) 48%,transparent 52%),
+  radial-gradient(circle at 35% 30%,var(--seal-hi),var(--seal) 45%,var(--seal-lo));
+ box-shadow:0 4px 10px var(--seal-shadow),inset 0 -3px 5px var(--seal-shade),inset 0 2px 3px var(--seal-gloss);
+ animation:mb-call 2.6s ease-in-out infinite;transition:transform .2s ease}
+.mb-bigseal:hover{transform:scale(1.06) rotate(-4deg)}
+@keyframes mb-call{50%{box-shadow:0 4px 10px var(--seal-shadow),inset 0 -3px 5px var(--seal-shade),inset 0 2px 3px var(--seal-gloss),
+ 0 0 0 10px color-mix(in srgb,var(--seal) 18%,transparent)}}
+.mb-sealed-text{margin:0;font:700 clamp(1.6rem,2.6vw,2.1rem)/1.2 'Dancing Script',cursive;color:var(--btn)}
+.mb-sealed-hint{margin:0;font:700 .74rem/1.2 'Quicksand',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .mb-body{max-width:34em;font:500 clamp(1.15rem,1.45vw,1.28rem)/1.85 'Cormorant Garamond',Georgia,serif;color:var(--ink)}
 .mb-words{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 /* the love note, set as it is on the letter itself: script greeting, paragraphs, script sign-off and name */
@@ -736,12 +755,14 @@ body.site{height:auto;min-height:100%;overflow:visible;display:flex;flex-directi
 .wr-form,.wr-sent{grid-row:1;grid-column:2;display:flex;flex-direction:column;gap:.6rem;min-width:0;padding-bottom:1.4rem}
 .wr-sent{align-self:center;animation:mb-turn .45s cubic-bezier(.22,.61,.36,1)}
 .wr-label{font:700 1.6rem/1.15 'Dancing Script',cursive;color:var(--btn)}
-.wr-text{min-height:8rem;resize:vertical;font:500 1.15rem/1.6 'Cormorant Garamond',Georgia,serif}
+/* lined writing paper: the lines scroll with her words (local) and sit under each one */
+.wr-text{min-height:8.6rem;resize:vertical;padding-block:.35rem .6rem;font:500 1.15rem/1.85rem 'Cormorant Garamond',Georgia,serif;border-radius:4px;
+ background:linear-gradient(transparent calc(1.85rem - 1px),var(--rule) 0) 0 .35rem/100% 1.85rem local,color-mix(in srgb,var(--btn) 4%,transparent)}
+.wr-text:focus{background:linear-gradient(transparent calc(1.85rem - 1px),var(--rule) 0) 0 .35rem/100% 1.85rem local,color-mix(in srgb,var(--btn) 7%,transparent)}
 .wr-msg{margin:0;font:600 .95rem/1.4 'Quicksand',sans-serif;color:var(--ink)}
 .wr-send{align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:0 1.6rem;border:0;border-radius:999px;
  cursor:pointer;background:var(--btn);color:var(--btn-text);font:700 .98rem/1 'Quicksand',sans-serif;
  box-shadow:0 6px 16px -8px rgba(var(--sh),.7);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
-.wr-send::after{content:"\2192";font-size:1.1em}
 .wr-send:hover{transform:translateY(-1px);filter:brightness(1.12);box-shadow:0 10px 20px -10px rgba(var(--sh),.75)}
 .wr-send:active{transform:translateY(0) scale(.985);box-shadow:none}
 .wr-send:disabled{cursor:progress;filter:none;opacity:.75;transform:none}
@@ -773,9 +794,148 @@ body.site{height:auto;min-height:100%;overflow:visible;display:flex;flex-directi
  .wr-send{align-self:stretch;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
- .mb-env,.wr-send,.wr-again{transition:none}
+ .mb-env,.wr-send,.wr-again,.mb-replay,.mb-bigseal{transition:none}
  .mb-env:hover{transform:rotate(var(--tilt,0deg))}
- .wr-send:hover,.wr-send:active{transform:none}
+ .wr-send:hover,.wr-send:active,.mb-bigseal:hover{transform:none}
+ .mb-bigseal{animation:none}
+}
+
+/* ==== a letter, played like the opening of a film (#cine in inbox.html, js/cinema.js) ====
+   The page goes dark and soft behind it, two black bars slide in, a title card, then the paper rises into a
+   spotlight while the camera slowly pushes in, and the words fade up one after another like subtitles. The steps are
+   classes js/cinema.js adds in order (.is-on, .is-card, .is-paper, .is-done, .is-leaving); its timeline matches the
+   durations here. Black is --screen, the video screen's own colour; everything else is the theme's paper. */
+.cine{--bar:clamp(2.6rem,11vh,6.5rem);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+ margin:0;padding:0;border:0;background:transparent;color:var(--ink);overflow:hidden}
+.cine::backdrop{background:transparent}
+.cine:focus{outline:none}
+.cine :focus-visible{--ring:var(--paper)}
+.cine-paper :focus-visible,.cine-paper:focus-visible{--ring:var(--ring-paper)}
+.cine-dark,.cine-light,.cine-bar,.cine-card,.cine-grain{position:absolute;pointer-events:none}
+.cine-dark{inset:0;background:color-mix(in srgb,var(--screen) 94%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ opacity:0;transition:opacity .9s ease}
+.cine-light{inset:-10%;opacity:0;transition:opacity 2.4s ease .4s;
+ background:radial-gradient(ellipse 40% 46% at 50% 50%,color-mix(in srgb,var(--paper) 17%,transparent),transparent 72%);
+ animation:cine-drift 14s ease-in-out infinite alternate}
+@keyframes cine-drift{to{transform:translate3d(2%,-1.5%,0) scale(1.05)}}
+.cine-bar{left:0;right:0;height:var(--bar);background:var(--screen);transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.cine-bar-top{top:0;transform:translate3d(0,-100%,0)}
+.cine-bar-bot{bottom:0;transform:translate3d(0,100%,0)}
+/* the title card: the date, small and spaced, over one line in the script face, easing in like a film's opening */
+.cine-card{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;margin:0;padding:0 6vw;
+ text-align:center;color:var(--paper);opacity:0;transition:opacity .8s ease}
+.cine-card-small{font:700 .78rem/1.4 'Quicksand',sans-serif;letter-spacing:.34em;text-transform:uppercase;opacity:.72}
+.cine-card-big{font:400 clamp(2.6rem,6vw,4.4rem)/1.15 'Pinyon Script',Georgia,serif;transform:scale(.95);
+ transition:transform 3.4s cubic-bezier(.2,.7,.2,1)}
+/* the paper: it comes out of the dark in soft focus and the camera keeps pushing in for a few seconds after */
+.cine-paper{position:absolute;left:50%;top:50%;box-sizing:border-box;width:min(40rem,88vw);max-height:calc(100% - var(--bar) * 2 - 2.4rem);
+ overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;
+ padding:clamp(1.6rem,4vw,3rem) clamp(1.4rem,5vw,3.4rem) clamp(1.4rem,3.5vw,2.6rem);
+ border-radius:4px;background:var(--paper);color:var(--ink);
+ box-shadow:0 0 90px color-mix(in srgb,var(--paper) 20%,transparent),0 40px 80px -30px var(--screen);
+ opacity:0;filter:blur(6px);transform:translate(-50%,-50%) scale(.9);
+ transition:opacity 1.6s ease,filter 1.6s ease,transform 7s cubic-bezier(.16,.8,.24,1)}
+.cine-body{max-width:none}
+.cine-body p{margin:0 0 .9em;white-space:pre-wrap;overflow-wrap:anywhere;opacity:0;filter:blur(3px);transform:translate3d(0,.45em,0);
+ transition:opacity 1.2s ease,filter 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cine-body p:last-child{margin-bottom:0}
+.cine-body p.is-shown{opacity:1;filter:none;transform:none}
+/* the bottom bar: "tap to show it all" while the words come up, and the way out */
+.cine-foot{position:absolute;left:0;right:0;bottom:0;height:var(--bar);box-sizing:border-box;display:flex;align-items:center;
+ justify-content:space-between;gap:1rem;padding:0 clamp(1rem,4vw,3rem);opacity:0;transition:opacity .6s ease}
+.cine-hint{margin:0;font:600 .76rem/1.3 'Quicksand',sans-serif;letter-spacing:.16em;text-transform:uppercase;
+ color:color-mix(in srgb,var(--paper) 62%,transparent);transition:opacity .5s ease}
+.cine-close{margin-left:auto;min-height:44px;padding:0 1.4rem;cursor:pointer;border:1px solid color-mix(in srgb,var(--paper) 45%,transparent);
+ border-radius:999px;background:transparent;color:var(--paper);font:600 .88rem/1 'Quicksand',sans-serif;letter-spacing:.08em;
+ transition:background-color .2s ease}
+.cine-close:hover{background:color-mix(in srgb,var(--paper) 12%,transparent)}
+/* film grain over all of it, the page's own noise in light, jumping a few times a second like a projector's */
+.cine-grain{inset:-60px;z-index:1;opacity:0;mix-blend-mode:screen;transition:opacity 1s ease;animation:cine-grain .6s steps(1) infinite;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes cine-grain{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(-22px,14px,0)}50%{transform:translate3d(16px,-24px,0)}75%{transform:translate3d(-12px,-9px,0)}}
+/* the steps */
+.cine.is-on .cine-dark,.cine.is-on .cine-light,.cine.is-on .cine-foot{opacity:1}
+.cine.is-on .cine-grain{opacity:.1}
+.cine.is-on .cine-bar{transform:none}
+.cine.is-card .cine-card{opacity:1}
+.cine.is-card .cine-card-big{transform:none}
+.cine.is-paper .cine-paper{opacity:1;filter:none;transform:translate(-50%,-50%)}
+.cine.is-done .cine-hint{opacity:0}
+/* Me, holding the flowers out to her, face to face (the drawing .me-arrive brings to the first letter). Once the paper
+   is up (.is-me) I come up from behind the bottom bar beside it: the bar's edge is where the drawing is cut, so I am
+   standing there, not floating. Then I sway a little, nervous, and hearts drift up off the bouquet. A step in front of
+   the paper's margin, never over its words. */
+.cine{--me-h:min(44vh,348px,30vw);--me-w:calc(var(--me-h) * .563)}
+.cine-me{position:absolute;bottom:calc(var(--bar) - 2px);width:var(--me-w);height:var(--me-h);
+ left:min(calc(50% + min(20rem,44vw) - 2.4rem),calc(100% - var(--me-w) - .75rem));
+ pointer-events:none;transition:transform 1.4s cubic-bezier(.22,.61,.36,1);
+ /* all the way below the screen's edge, not just behind the bar: the bars are still sliding in when the film opens */
+ transform:translate3d(0,calc(100% + var(--bar) + 6px),0)}
+.cine-me-img{display:block;width:100%;height:100%;transform-origin:50% 100%;
+ filter:drop-shadow(0 0 18px color-mix(in srgb,var(--paper) 16%,transparent))}
+.cine.is-me .cine-me{transform:none}
+.cine.is-me .cine-me-img{animation:cine-court 3.8s ease-in-out 1.4s infinite}
+@keyframes cine-court{50%{transform:translateY(-4px) rotate(-1.4deg) scale(1.015)}}
+.cine-me-heart{position:absolute;left:48%;top:46%;font:700 1rem/1 'Quicksand',sans-serif;color:var(--seal-hi);opacity:0}
+.cine-me-heart::before{content:"\2665"}
+.cine.is-me .cine-me-heart{animation:cine-heart 3.6s ease-out 1.4s infinite}
+.cine.is-me .cine-me-heart:nth-child(3){left:60%;--hx:12px;animation-delay:2.6s}
+.cine.is-me .cine-me-heart:nth-child(4){left:40%;--hx:-6px;font-size:.78rem;animation-delay:3.6s}
+@keyframes cine-heart{0%{opacity:0;transform:scale(.6)}15%{opacity:.95}
+ 100%{opacity:0;transform:translate3d(var(--hx,-14px),-95px,0) scale(1.1) rotate(-12deg)}}
+/* the lights come up: everything goes back the way it came, quickly */
+.cine.is-leaving *{transition-duration:.7s!important;transition-delay:0s!important}
+@media (max-width:900px){
+ .cine{--bar:clamp(2.2rem,8vh,4rem);--me-h:min(24vh,190px)}
+ .cine-hint{display:none}
+ /* no room beside the paper: it moves up, and I stand under it, my hat just over its foot */
+ .cine-me{left:auto;right:max(5vw,.75rem)}
+ .cine-paper{top:calc(50% - var(--me-h) * .45);max-height:calc(100% - var(--bar) * 2 - var(--me-h) * .9 - 1rem)}
+}
+/* a phone on its side has no room for me at all */
+@media (max-width:900px) and (max-height:560px){
+ .cine-me{display:none}
+ .cine-paper{top:50%;max-height:calc(100% - var(--bar) * 2 - 2.4rem)}
+}
+@media (prefers-reduced-motion:reduce){
+ .cine *{transition-duration:.01s!important;transition-delay:0s!important}
+ .cine-light,.cine-grain,.cine-me-img,.cine-me-heart{animation:none!important}
+ .cine-paper,.cine-body p{filter:none}
+ .cine-paper{transform:translate(-50%,-50%)}
+ .cine-body p{transform:none}
+}
+
+/* ==== flowers she plants, and the petals that follow her (S.Bloom in js/common.js) ====
+   A line-drawn flower grows where she clicks on empty space: the stem draws itself, the leaves unfold, the petals
+   open from the middle out, then it fades. The trail is one canvas. Both sit over the page and ignore the pointer.
+   Colors come from the theme: ink line, paper and mint petals, now and then one the red of the wax seal. */
+:root{--bloom-line:var(--head);--bloom-a:var(--paper);--bloom-b:var(--petal);--bloom-c:var(--seal-hi)}
+.bl-layer{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.bl-trail{position:fixed;inset:0;z-index:61;display:block;width:100%;height:100%;pointer-events:none}
+.bl-flower{position:absolute;overflow:visible;transform:rotate(var(--tilt,0deg));transform-origin:50% 100%;
+ filter:drop-shadow(0 4px 5px rgba(var(--sh),.28))}
+/* only the parts that grow measure their origin from themselves: the groups around them keep their transform
+   attributes in the drawing's own coordinates, or every rotated petal lands somewhere else */
+.bl-leaf,.bl-pet,.bl-eye{transform-box:fill-box}
+.bl-stem{fill:none;stroke:var(--fl-stem);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;
+ animation:bl-draw .75s cubic-bezier(.4,0,.2,1) forwards}
+.bl-leaf{fill:var(--bloom-b);stroke:var(--fl-stem);stroke-width:1;transform-origin:0% 83%;transform:scale(0);
+ animation:bl-pop .45s cubic-bezier(.34,1.56,.64,1) var(--d,0s) forwards}
+.bl-pet{fill:var(--pf);stroke:var(--bloom-line);stroke-width:.9;stroke-linejoin:round;transform-origin:50% 100%;
+ transform:scale(0) rotate(-18deg);animation:bl-open .55s cubic-bezier(.34,1.56,.64,1) var(--d,0s) forwards}
+.bl-eye{fill:var(--flap3);stroke:var(--bloom-line);stroke-width:.8;transform-origin:50% 50%;transform:scale(0);
+ animation:bl-pop .4s cubic-bezier(.34,1.56,.64,1) var(--d,0s) forwards}
+.bl-a{--pf:var(--bloom-a)} .bl-b{--pf:var(--bloom-b)} .bl-c{--pf:var(--bloom-c)}
+.bl-flower.is-going{animation:bl-go .9s ease-in forwards}
+@keyframes bl-draw{to{stroke-dashoffset:0}}
+@keyframes bl-pop{to{transform:scale(1)}}
+@keyframes bl-open{to{transform:none}}
+@keyframes bl-go{to{opacity:0;transform:rotate(var(--tilt,0deg)) translate3d(0,10px,0) scale(.96)}}
+@keyframes bl-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+ .bl-flower *{animation:none!important;transform:none!important;stroke-dashoffset:0}
+ .bl-flower{animation:bl-fade .4s ease}
+ .bl-flower.is-going{animation:bl-fade .5s ease reverse forwards}
 }
 
 /* Phase 5 PA11: login page reuses .signup/.su-card/.su-title/.su-input/.su-continue. Narrower card, one column.
@@ -903,56 +1063,77 @@ body.proposal{--pr-glow:20%}
 /* narrow screens: one column already; just tighten */
 @media (max-width:900px){.pr-line{max-width:15ch}.pr-inner{gap:1.8rem}}
 
-/* ---- the gate (index.html): sign in on one side, an invitation on the other -------------------
-   One form only - signing up is its own page - so the coloured panel is an invitation rather than
-   a second form sliding over the first. It settles in from the side on arrival, and swaps its face
-   once an account exists, because only one can. */
-.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow-y:auto;
+/* ---- the gate (index.html): a letter addressed to her ------------------------------------------
+   The front of an airmail envelope, open at its right-hand end, with her greeting where the address goes. The card
+   she signs in on slides out of it on arrival and stays tucked in by its edge. Signing up is its own page, so the
+   envelope only carries the way there; it swaps its words once an account exists, because only one can.
+   On a narrow screen the envelope lies above and the card slides down out of it. */
+.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow-y:auto;overflow-x:hidden;
  box-sizing:border-box;padding:max(20px,env(safe-area-inset-top,0px)) 16px calc(env(safe-area-inset-bottom,0px) + 20px);
  background:radial-gradient(ellipse at 50% 35%,var(--bg-hi),var(--bg) 70%),var(--bg)}
 @supports (align-items:safe center){.gate{align-items:safe center;justify-content:safe center}}
-.gate-card{width:min(900px,94vw);box-sizing:border-box;margin:auto;overflow:hidden;
- display:grid;grid-template-columns:1.05fr .95fr;border-radius:24px;
- background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 100%,transparent),var(--paper) 42%),var(--paper);
- border:1px solid color-mix(in srgb,var(--btn) 12%,transparent);
- box-shadow:0 30px 60px -18px rgba(var(--sh),.55),0 4px 12px rgba(var(--sh),.22)}
+.gate-card{--tuck:2.4rem;position:relative;isolation:isolate;width:min(1060px,94vw);box-sizing:border-box;margin:auto;
+ display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);align-items:center}
 .gate-card :focus-visible{--ring:var(--ring-paper)}
 
-/* left: the sign-in form */
-.gate-form{padding:clamp(1.6rem,3.4vw,2.6rem) clamp(1.4rem,3.4vw,2.4rem);display:flex;flex-direction:column;justify-content:center;
- opacity:0;transform:translateY(10px);transition:opacity .5s ease .12s,transform .5s cubic-bezier(.2,.8,.3,1) .12s}
-.gate.is-in .gate-form{opacity:1;transform:none}
-.gate-title{margin:0 0 1.1rem;text-align:center;text-wrap:balance;
- font:700 clamp(1.9rem,4vw,2.7rem)/1.15 'Dancing Script',cursive;color:var(--btn)}
-.gate-fields{display:flex;flex-direction:column;gap:.9rem}
-.gate-fields .su-step{border-bottom:0;padding-bottom:0}
-.gate-fields .su-continue{margin-top:.2rem}
-/* a quiet text button: "not me / start fresh", and the stacked-layout sign-up link */
-.gate-link{align-self:center;padding:.3rem .5rem;border:0;background:transparent;cursor:pointer;
- font:600 .85rem/1.3 'Quicksand',sans-serif;color:color-mix(in srgb,var(--ink) 75%,transparent);text-decoration:underline}
-.gate-link:hover{color:var(--btn)}
-.gate-swap{display:none} /* only for the stacked layout below */
+/* the airmail edge, in the palette's own red and blue-green: this envelope's, and the sign-up card's */
+.gate-panel,.su-card{border:13px solid transparent;
+ background:linear-gradient(var(--sheet),var(--sheet)) padding-box,
+  repeating-linear-gradient(-45deg,var(--seal) 0 15px,var(--sheet) 15px 30px,var(--air-b) 30px 45px,var(--sheet) 45px 60px) border-box}
 
-/* right: the coloured invitation panel */
-.gate-panel{position:relative;display:grid;place-items:center;padding:clamp(1.6rem,3.4vw,2.6rem) clamp(1.2rem,3vw,2rem);
- color:var(--btn-text);background:linear-gradient(150deg,var(--btn),color-mix(in srgb,var(--btn) 78%,var(--bg)));
- border-radius:24px;
- transform:translateX(12%);opacity:0;transition:transform .62s cubic-bezier(.2,.8,.3,1),opacity .5s ease}
+/* the envelope */
+.gate-panel{--sheet:color-mix(in srgb,var(--paper) 88%,var(--fl-tape));--air-b:color-mix(in srgb,var(--btn) 82%,var(--paper));
+ order:-1;position:relative;z-index:2;box-sizing:border-box;min-height:min(33rem,78vh);border-radius:6px;color:var(--btn);
+ display:flex;align-items:flex-end;padding:clamp(1.2rem,2.6vw,2.2rem) clamp(1.4rem,3.4vw,3rem) clamp(1.8rem,3.4vw,3rem);
+ box-shadow:0 30px 60px -22px rgba(var(--sh),.6),0 4px 12px rgba(var(--sh),.2);
+ opacity:0;transform:translate3d(0,26px,0) rotate(-2.4deg);
+ transition:transform .7s cubic-bezier(.23,1,.32,1),opacity .4s ease}
 .gate.is-in .gate-panel{transform:none;opacity:1}
-.gate-panel-in{text-align:center;max-width:26ch}
-.gate-panel-title{margin:0 0 .5rem;text-wrap:balance;font:700 clamp(1.7rem,3.4vw,2.4rem)/1.15 'Dancing Script',cursive;color:var(--btn-text)}
-.gate-panel-text{margin:0 0 1.2rem;font:500 .98rem/1.5 'Quicksand',sans-serif;color:var(--btn-text);opacity:.92}
-.gate-cta{display:inline-block;padding:.6em 2em;border-radius:999px;cursor:pointer;
- font:600 1rem/1.3 'Quicksand',sans-serif;text-decoration:none;
- color:var(--btn-text);background:transparent;border:2px solid var(--btn-text);
- transition:background .2s ease,color .2s ease,transform .18s ease}
-.gate-cta:hover{background:var(--btn-text);color:var(--btn);transform:translateY(-1px)}
-.gate-cta:active{transform:translateY(0) scale(.98)}
+/* its open end: the shadow of the mouth the card comes out of */
+.gate-panel::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;width:3.4rem;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(var(--sh),.13))}
+.gate-panel-in{max-width:24rem}
+/* who it is for, written on ruled lines the way an address is */
+.gate-panel-title{margin:0;font:700 clamp(2.6rem,5.6vw,4.5rem)/1.02 'Dancing Script',cursive;color:var(--btn);text-wrap:balance}
+.gate-panel-text{margin:.7rem 0 1.5rem;font:500 clamp(1.15rem,1.6vw,1.35rem)/2.1rem 'Cormorant Garamond',Georgia,serif;color:var(--ink);
+ background:repeating-linear-gradient(transparent 0 calc(2.1rem - 1px),color-mix(in srgb,var(--btn) 34%,transparent) calc(2.1rem - 1px) 2.1rem)}
+/* the stamp: me, with the flowers. A perforated edge, cut with the mask the inbox's stamps use. */
+.gate-stamp{position:absolute;top:clamp(1rem,2.2vw,1.7rem);right:clamp(1.2rem,2.6vw,2.1rem);width:clamp(74px,8.6vw,104px);aspect-ratio:.8;
+ box-sizing:border-box;padding:9px;transform:rotate(3deg);background:linear-gradient(var(--petal),var(--bg-hi)) content-box,var(--paper);
+ -webkit-mask:linear-gradient(#000 0 0) 5px 5px/calc(100% - 10px) calc(100% - 10px) no-repeat,
+  radial-gradient(circle closest-side,#000 96%,transparent) 0 0/10px 10px round;
+ mask:linear-gradient(#000 0 0) 5px 5px/calc(100% - 10px) calc(100% - 10px) no-repeat,
+  radial-gradient(circle closest-side,#000 96%,transparent) 0 0/10px 10px round}
+.gate-stamp img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;image-rendering:pixelated}
+/* the postmark, struck half over the stamp a moment after it all settles */
+.gate-mark{position:absolute;z-index:1;top:clamp(2.6rem,5vw,4.4rem);right:clamp(3.8rem,8vw,7rem);width:clamp(120px,14vw,172px);height:auto;
+ color:var(--ink);opacity:.5;transform:rotate(-9deg)}
+.gate.is-in .gate-mark{animation:gate-stamped .26s cubic-bezier(.23,1,.32,1) .85s backwards}
+@keyframes gate-stamped{from{opacity:0;transform:rotate(-9deg) scale(1.5)}}
+.gate-cta{display:inline-flex;align-items:center;gap:.55rem;min-height:46px;box-sizing:border-box;padding:0 1.7rem;border-radius:999px;cursor:pointer;
+ font:700 1rem/1.3 'Quicksand',sans-serif;text-decoration:none;color:var(--btn);background:transparent;border:2px solid var(--btn)}
 .gate-cta[hidden]{display:none}
 .gate-cta-ghost{border-style:dashed}
-/* "sign in instead" was pressed: a brief glow on the form side so the eye follows */
-.gate.nudge-form .gate-form{animation:gate-nudge .7s ease}
-@keyframes gate-nudge{0%,100%{box-shadow:none}35%{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--btn) 35%,transparent)}}
+
+/* the card: behind the envelope until it slides out of it */
+.gate-form{position:relative;z-index:1;box-sizing:border-box;margin-left:calc(var(--tuck) * -1);
+ padding:clamp(1.4rem,2.6vw,2.1rem) clamp(1.3rem,2.6vw,2.2rem) clamp(1.2rem,2.2vw,1.7rem) calc(var(--tuck) + clamp(1.3rem,2.6vw,2.2rem));
+ border-radius:4px;background:var(--paper);box-shadow:0 24px 46px -20px rgba(var(--sh),.6),0 2px 8px rgba(var(--sh),.16);
+ transform:translate3d(-92%,0,0);transition:transform .95s cubic-bezier(.32,.72,0,1) .42s}
+.gate.is-in .gate-form{transform:none}
+.gate-title{margin:0 0 1rem;text-align:left;text-shadow:none;text-wrap:balance;
+ font:700 clamp(1.9rem,3.2vw,2.5rem)/1.15 'Dancing Script',cursive;color:var(--btn)}
+.gate-fields{display:flex;flex-direction:column;gap:.85rem}
+.gate-fields .su-step{border-bottom:0;padding-bottom:0;gap:.4rem}
+.gate-fields .su-continue{margin-top:.2rem}
+/* a quiet text button: "not me / start fresh", and the stacked-layout sign-up link */
+.gate-link{align-self:center;padding:.3rem .15rem;border:0;background-color:transparent;cursor:pointer;
+ font:600 .85rem/1.3 'Quicksand',sans-serif;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.gate-link:hover{color:var(--btn)}
+.gate-swap{display:none} /* only for the stacked layout below */
+/* "sign in instead" was pressed: the card gives a tug, so the eye follows */
+.gate.nudge-form .gate-form{animation:gate-nudge .62s cubic-bezier(.23,1,.32,1)}
+@keyframes gate-nudge{30%{transform:translate3d(16px,0,0) rotate(.6deg)}}
 
 /* the confirm dialog for "not me / start fresh" */
 .lg-confirm{border:0;padding:0;background:transparent;max-width:min(26rem,92vw)}
@@ -974,19 +1155,24 @@ body.proposal{--pr-glow:20%}
 .lg-confirm-box .su-msg{margin:-.4rem 0 .9rem;font-size:.86rem;color:var(--btn);font-weight:600}
 .lg-confirm-box [aria-busy="true"]{opacity:.75;cursor:progress}
 
-/* stacked: the panel becomes a banner above the form, and the sign-up link moves into the form */
+/* stacked: the envelope lies above, open at the foot, and the card slides down out of it */
 @media (max-width:800px){
-  .gate-card{grid-template-columns:1fr}
-  .gate-panel{order:-1;border-radius:24px 24px 0 0;transform:translateY(-8%)}
-  .gate.is-in .gate-panel{transform:none}
+  .gate-card{grid-template-columns:minmax(0,1fr);width:min(27rem,100%)}
+  .gate-panel{min-height:0;aspect-ratio:1.5;padding:1rem 1.2rem 1.3rem;border-width:10px}
+  .gate-panel::after{top:auto;left:0;width:auto;height:2.4rem;background:linear-gradient(transparent,rgba(var(--sh),.13))}
+  .gate-panel-in{max-width:none}
+  .gate-panel-title{font-size:clamp(2.3rem,11vw,3rem)}
+  .gate-panel-text{margin:.3rem 0 0;font-size:1.08rem;line-height:1.7rem;
+   background:repeating-linear-gradient(transparent 0 calc(1.7rem - 1px),color-mix(in srgb,var(--btn) 34%,transparent) calc(1.7rem - 1px) 1.7rem)}
+  .gate-stamp{width:62px;padding:7px;top:.8rem;right:.9rem}
+  .gate-mark{width:104px;top:1.5rem;right:3rem}
+  .gate-panel .gate-cta{display:none}   /* the card under it carries the same way to sign up (.gate-swap) */
+  .gate-form{margin:-1rem .7rem 0;padding:2rem 1.2rem 1.1rem;transform:translate3d(0,-88%,0)}
   .gate-swap{display:inline-block}
   .gate.is-taken .gate-swap{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .gate-form,.gate-panel{transition:none;opacity:1;transform:none}
-  .gate.nudge-form .gate-form{animation:none}
-  .gate-cta{transition:none}
-  .gate-cta:hover,.gate-cta:active{transform:none}}
+  .gate-form,.gate-panel{transition:none;opacity:1;transform:none}}
 
 /* Hearts behind the card: .signup/.gate paint a full-screen background at z-index 50, which would
    bury #air (z-index 10). <body> already carries the identical gradient, so on these pages the
@@ -997,7 +1183,7 @@ body.proposal{--pr-glow:20%}
    The list switches the background track - real audio files, which survive a page change. The
    Spotify embed under it is a visible player she presses herself; an iframe cannot be the
    background music, so the two are deliberately separate things in one place. */
-.tunes-float{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:116px;z-index:55;
+.tunes-float{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:68px;z-index:55;
  width:42px;height:42px;display:grid;place-items:center;padding:0;border-radius:50%;cursor:pointer;
  font-size:1.15rem;line-height:1;color:var(--head);border:1px solid var(--glass-edge);
  background:radial-gradient(120% 90% at 28% 12%,var(--glass-sheen),transparent 62%),var(--glass);
@@ -1073,7 +1259,7 @@ body.proposal{--pr-glow:20%}
 @keyframes pf-sheet{from{opacity:0;transform:translate3d(0,16px,0)}}
 @keyframes pf-rise{from{opacity:0;transform:translate3d(0,12px,0)}}
 .pf{animation:pf-sheet .5s cubic-bezier(.22,.61,.36,1) backwards}
-.pf-date,.pf-photo,.pf-salute,.pf-item,.pf-enclosed,.pf-sign,.profile-main .wr{
+.pf-date,.pf-photo,.pf-salute,.pf-item,.pf-enclosed,.pf-garden,.profile-main .wr{
  animation:pf-rise .52s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:var(--d,0ms)}
 .pf-date{--d:110ms}
 .pf-photo{--d:170ms}
@@ -1082,7 +1268,7 @@ body.proposal{--pr-glow:20%}
 .pf-body .pf-item:nth-child(2){--d:450ms}
 .pf-body .pf-item:nth-child(3){--d:520ms}
 .pf-enclosed{--d:630ms}
-.pf-sign{--d:740ms} .profile-main .wr{--d:880ms}
+.pf-garden{--d:740ms} .profile-main .wr{--d:880ms}
 
 /* the letter's date. Empty when her account carries no created stamp, and then it takes no room. */
 .pf-date{margin:0 0 .7rem;text-align:right;font-style:italic;font-size:.92em;
@@ -1123,30 +1309,48 @@ body.proposal{--pr-glow:20%}
  background:color-mix(in srgb,var(--btn) 9%,transparent);
  -webkit-box-decoration-break:clone;box-decoration-break:clone;
  transition:background-color .2s ease}
-/* hovering a button warms the value it changes, so the pair is obvious without making the value
-   itself look clickable */
-.pf-item:has(.pf-act:hover) .pf-val{background:color-mix(in srgb,var(--btn) 17%,transparent)}
+/* the word and its button belong to each other: reaching for either one lights up both. Tapping the word does what
+   the button does (js/profile.js). */
+.pf-item:has(.pf-act:hover) .pf-val,.pf-item:has(.pf-tap:hover) .pf-val{background:color-mix(in srgb,var(--btn) 17%,transparent)}
 
 /* her own words, in her own case, are hers - but mid-sentence a shouted label broke the line
    ("Today you are feeling SOAPER HAPPY BABYYY."). The sentence wins, and only here: the stored
    label and the picker's own labels are untouched. Delete this rule to give her the capitals back. */
 .pf-mood-val{text-transform:lowercase}
 
-/* the buttons that change things. Quiet, but plainly pressable: a soft fill of the ink colour, a
-   border, and a 44px target. They sit under the line rather than in it, so reading the sentence
-   and acting on it are two different moments. */
+/* the buttons that change things: a paper pill with a thick lower edge, so it looks like something to press, and it
+   goes down when she does. The round chip (::before) carries a drawing of what the button is for; reached for, the chip
+   grows until it is the whole button, and the drawing acts out its job (pf-ic, further down). */
 .pf-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.45rem 0 0}
-.pf-act{display:inline-flex;align-items:center;justify-content:center;
- min-height:44px;padding:.1rem 1.1rem;
- border:1px solid color-mix(in srgb,var(--btn) 28%,transparent);border-radius:999px;cursor:pointer;
- background:color-mix(in srgb,var(--btn) 7%,transparent);color:var(--btn);
- font:600 .86rem/1 'Quicksand',sans-serif;
- transition:background-color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
-.pf-act:hover{background:color-mix(in srgb,var(--btn) 14%,transparent);
- border-color:color-mix(in srgb,var(--btn) 45%,transparent);
- transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(var(--sh),.55)}
-.pf-act:active{transform:translateY(0) scale(.985);
- background:color-mix(in srgb,var(--btn) 20%,transparent);box-shadow:none}
+.pf-act{--edge:color-mix(in srgb,var(--btn) 42%,var(--paper));
+ position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:.6rem;
+ min-height:46px;padding:0 1.15rem 0 6px;box-sizing:border-box;
+ border:1.5px solid var(--btn);border-radius:999px;cursor:pointer;
+ background:var(--paper);color:var(--btn);box-shadow:0 3px 0 var(--edge),0 8px 14px -8px rgba(var(--sh),.5);
+ font:700 .88rem/1 'Quicksand',sans-serif;white-space:nowrap;
+ transition:color .2s ease,transform .16s var(--out),box-shadow .16s var(--out)}
+.pf-act::before{content:"";position:absolute;z-index:-1;inset:-2px;pointer-events:none;background:var(--btn);
+ clip-path:circle(16px at 24px 50%);transition:clip-path .38s var(--out)}
+.pf-act:active{transform:translateY(3px);box-shadow:0 0 0 var(--edge),0 2px 5px -3px rgba(var(--sh),.5)}
+.pf-act[aria-expanded="true"],.pf-act.is-on{color:var(--btn-text)}
+.pf-act[aria-expanded="true"]::before,.pf-act.is-on::before{clip-path:circle(150% at 24px 50%)}
+/* the drawing in the chip */
+.pf-ic{position:relative;flex:0 0 auto;width:32px;height:32px;display:grid;place-items:center;overflow:hidden;border-radius:50%;color:var(--btn-text)}
+.pf-ic svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;overflow:visible;
+ transition:transform .3s var(--out)}
+.pf-ic svg *{transform-box:view-box;transform-origin:50% 50%}
+.pf-ic .i-x{transform:translateY(170%)}
+.pf-ic .i-go,.pf-ic .i-lid,.pf-ic .i-wink{transition:transform .3s var(--out)}
+.pf-ic .i-line{stroke-dasharray:1;stroke-dashoffset:.72;transition:stroke-dashoffset .4s var(--out)}
+.pf-ic .i-wink{transform-origin:15px 10px}
+/* the eye: shut while the word is hidden, open while it shows; reaching for it, it peeks the other way */
+.pf-ic .i-lid{transform:scaleY(0);opacity:0;transition:transform .26s var(--out),opacity .12s ease}
+.pf-ic .i-shut{transition:opacity .14s ease}
+.pf-act.is-on .i-lid{transform:none;opacity:1}
+.pf-act.is-on .i-shut{opacity:0}
+/* open: the drawing hands over to a cross, one leaving at the top as the other comes in from below */
+.pf-act[aria-expanded="true"] .pf-ic svg:first-child{transform:translateY(-170%)}
+.pf-act[aria-expanded="true"] .pf-ic .i-x{transform:none}
 
 /* what opens underneath unrolls, rather than appearing finished. The animation is on the shown
    state, so it replays every time she opens one; display:none cancels it on the way out. */
@@ -1159,14 +1363,13 @@ body.proposal{--pr-glow:20%}
  box-shadow:0 0 0 1px color-mix(in srgb,var(--btn) 30%,transparent)}
 /* the five she chose from at sign-up, opening as one group - five circles each popping in on their
    own delay read as a notification tray, not as a drawer being pulled out */
-.pf-mood-pick{display:flex;flex-wrap:wrap;gap:.55rem;margin:.55rem 0 0;
+.pf-mood-pick{position:relative;display:flex;flex-wrap:wrap;gap:.7rem .5rem;margin:.55rem 0 0;padding:.6rem .3rem .2rem;
  animation:pf-unroll .34s cubic-bezier(.22,.61,.36,1)}
-.pf-moodbtn{width:clamp(44px,5vw,54px);height:clamp(44px,5vw,54px);padding:0;border:0;border-radius:50%;
- cursor:pointer;background:none;overflow:hidden}
-.pf-moodbtn img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;
+.pf-moodbtn{position:relative;width:4.7rem;padding:0;border:0;border-radius:10px;cursor:pointer;background:none;color:var(--btn);
+ display:flex;flex-direction:column;align-items:center;gap:.6rem;font:600 .72rem/1.15 'Quicksand',sans-serif}
+.pf-moodbtn img{width:52px;height:52px;box-sizing:border-box;object-fit:cover;display:block;border-radius:50%;
  border:2px solid color-mix(in srgb,var(--btn) 32%,transparent);transition:border-color .18s,transform .18s}
-.pf-moodbtn:hover img{border-color:var(--btn);transform:scale(1.07)}
-.pf-moodbtn:active img{transform:scale(.96)}
+.pf-moodbtn[aria-pressed="true"]{font-weight:700}
 
 /* the secret word: masked in its blank, let out left to right when she asks for it, or - where this
    device cannot know it - the whole line, upright and untinted, because then it is a sentence of
@@ -1183,40 +1386,31 @@ body.proposal{--pr-glow:20%}
 .pf-form{display:flex;flex-wrap:wrap;gap:.5rem;margin:.55rem 0 0;max-width:30em;
  animation:pf-unroll .34s cubic-bezier(.22,.61,.36,1)}
 .pf-input{flex:1 1 9rem;min-width:0}
-.pf-save{flex:0 0 auto;min-height:44px;padding:.5em 1.2em;border:0;border-radius:999px;cursor:pointer;
- font:600 .86rem/1 'Quicksand',sans-serif;color:var(--btn-text);background:var(--btn);
- transition:filter .18s ease,transform .18s ease}
-.pf-save:hover{filter:brightness(1.18);transform:translateY(-1px)}
-.pf-save:active{transform:translateY(0) scale(.985)}
+.pf-save{flex:0 0 auto;min-height:46px;padding:.5em 1.4em;border:0;border-radius:999px;cursor:pointer;
+ font:700 .88rem/1 'Quicksand',sans-serif;color:var(--btn-text);background:var(--btn);
+ box-shadow:0 3px 0 color-mix(in srgb,var(--btn) 60%,rgb(var(--sh))),0 8px 14px -8px rgba(var(--sh),.6);
+ transition:background-color .2s ease,transform .16s var(--out),box-shadow .16s var(--out)}
+.pf-save:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
+/* saved: it shrinks to a tick */
+.pf-save.is-done{display:inline-grid;place-items:center;padding:0 1rem;background:var(--seal);box-shadow:none}
+.pf-save.is-done::after{content:"";width:.95em;height:.5em;border:solid var(--paper);border-width:0 0 2.6px 2.6px;border-radius:1px;transform:translateY(-.12em) rotate(-45deg);animation:tick .3s var(--out) .08s backwards}
 .pf-save[aria-busy="true"]{opacity:.7;cursor:progress;transform:none}
 
 /* ---- what was enclosed with it ----
-   The record and the two of us close the letter, so they are given the weight of a closing. The
-   embed brings its own brand colour and cannot be restyled, so it is kept small, framed in the
-   letter's own ink and held to one column, and the drawing beside it is no longer the smaller of
-   the two. */
-.pf-enclosed{display:flex;align-items:center;gap:clamp(1.2rem,3vw,2.2rem);
+   The record player and the jar are in the scrapbook section further down, the garden they lead to at
+   the end of this file. */
+.pf-enclosed{
  margin-top:1.7rem;padding-top:1.4rem;
  border-top:1px solid color-mix(in srgb,var(--btn) 16%,transparent)}
 .pf-lead-in{margin:0 0 .6rem;font-weight:600;color:color-mix(in srgb,var(--ink) 90%,transparent)}
-.pf-tunes{flex:1 1 15rem;min-width:0;max-width:24rem}
-.pf-tunes-embed{border-radius:12px;min-height:80px;padding:6px;
- background:color-mix(in srgb,var(--btn) 6%,transparent);
- border:1px solid color-mix(in srgb,var(--btn) 20%,transparent)}
-.pf-tunes-embed iframe{display:block;border:0;border-radius:8px}
-.pf-us{flex:0 0 auto;margin:0;width:clamp(104px,9.4vw,124px);text-align:center}
-.pf-us-img{display:block;width:100%;height:auto;image-rendering:pixelated;
- filter:drop-shadow(0 10px 16px rgba(var(--sh),.38))}
-.pf-us-cap{margin:.5rem 0 0;font:700 1.3rem/1.22 'Dancing Script',cursive;color:var(--btn)}
-
-.pf-sign{margin:1.1rem 0 0;text-align:right;font:700 2.05rem/1.15 'Dancing Script',cursive;color:var(--btn)}
-.pf-sign:empty{display:none}
+.pf-us{margin:0}
+.pf-us-img{display:block;width:100%;height:auto;image-rendering:pixelated}
 .pf-msg{margin:1rem 0 0;max-width:none;text-align:left}
 
-/* Only her photo answers the cursor: it shifts inside its mount, and the mount, the stamp and every
-   word stay exactly where they are. Nothing else on the card tracks the pointer. */
-.pf.is-tilting #pf-photo{transform:rotateX(var(--rx)) rotateY(var(--ry))
- translate3d(calc(var(--mx) * -5px),calc(var(--my) * -5px),0);transition:transform .12s linear}
+/* Only her photo answers the cursor: the print on top of the stack shifts, and the stack, the stamp and
+   every word stay exactly where they are. Nothing else on the card tracks the pointer. */
+.pf.is-tilting .pf-snap.is-top{transform:rotateX(var(--rx)) rotateY(var(--ry))
+ translate3d(calc(var(--mx) * -5px),calc(var(--my) * -5px),0) rotate(var(--r,0deg));transition:transform .12s linear}
 
 /* on a phone the print goes above the salutation and the enclosures stack, in reading order */
 @media (max-width:820px){
@@ -1225,20 +1419,14 @@ body.proposal{--pr-glow:20%}
   .pf-photo{width:min(168px,44vw)}
   .pf-line{max-width:none}
   .pf-act{flex:1 1 auto}
-  .pf-enclosed{flex-direction:column;align-items:stretch}
-  /* flex-basis is a HEIGHT once this is a column: 15rem left the embed column 240px tall for a
-     94px embed and opened a void under it. The column takes its height from its content here. */
-  .pf-tunes{flex:0 0 auto;max-width:none}
-  .pf-us{align-self:center;width:min(150px,42vw)}
 }
 /* under reduced motion the card arrives already written and everything she opens is simply there */
 @media (prefers-reduced-motion:reduce){
-  .pf,.pf-date,.pf-photo,.pf-salute,.pf-item,.pf-enclosed,.pf-sign,.profile-main .wr,
+  .pf,.pf-date,.pf-photo,.pf-salute,.pf-item,.pf-enclosed,.pf-garden,.profile-main .wr,
   .pf-form,.pf-mood-pick,.pf-secret-val.is-revealing{animation:none}
-  .pf.is-tilting #pf-photo{transform:none;transition:none}
+  .pf.is-tilting .pf-snap.is-top{transform:rotate(var(--r,0deg));transition:none}
   .pf-act,.pf-val,.pf-save,.pf-moodbtn img{transition:none}
-  .pf-act:hover,.pf-act:active,.pf-save:hover,.pf-save:active{transform:none;box-shadow:none}
-  .pf-moodbtn:hover img,.pf-moodbtn:active img{transform:none}
+  .pf-act:active,.pf-save:active{transform:none}
 }
 
 /* ==== admin.html: his back office ==========================================================
@@ -1319,3 +1507,565 @@ body.proposal{--pr-glow:20%}
   .ad-send,.ad-quiet{transition:none}
   .ad-send:hover,.ad-send:active{transform:none}
 }
+
+/* ==== the scrapbook (2026-12-17): washi tape, polaroids, stamps, pen doodles, a record player, a jar ====
+   All of it in the two palettes' own colours: the tape is --fl-tape (the envelope's tape), the stamps and
+   the jar's lid are the wax seal's reds, the record is the video screen's black. Added on top of the
+   pages as they were: nothing here moves a section or changes what a page does. */
+
+/* --- washi tape: a translucent strip with torn ends and a faint weave. Where and at what angle is set
+   per use below; it never takes a click. --- */
+.pf::before,.pf::after,.pf-photo::before,.pf-why-note::before,.slot::after,.mb-sheet::before,.pf-cheek::before{
+ content:"";position:absolute;z-index:3;width:5.6rem;height:1.45rem;pointer-events:none;
+ background:repeating-linear-gradient(90deg,transparent 0 5px,color-mix(in srgb,var(--paper) 26%,transparent) 5px 8px),
+  color-mix(in srgb,var(--fl-tape) 58%,transparent);
+ box-shadow:0 1px 2px rgba(var(--sh),.16);
+ clip-path:polygon(0 0,100% 0,97% 20%,100% 40%,97% 60%,100% 80%,97% 100%,0 100%,3% 80%,0 60%,3% 40%,0 20%)}
+/* her card is taped into the book down its left side */
+.pf::before{left:-2.3rem;top:.2rem;transform:rotate(-40deg)}
+.pf::after{left:-2.3rem;bottom:.2rem;transform:rotate(40deg)}
+
+/* --- pen doodles (S.Doodle in js/common.js): drawn on, stroke by stroke, the first time they are seen --- */
+.dd{display:inline-block;line-height:0;pointer-events:none;color:var(--btn)}
+.dd svg{display:block;width:100%;height:auto;overflow:visible}
+.dd path{stroke:currentColor;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;
+ transition:stroke-dashoffset 1.2s cubic-bezier(.65,.05,.35,1) calc(var(--dd-delay,.3s) + var(--k,0) * .9s)}
+.dd.is-drawn path{stroke-dashoffset:0}
+.pf-name-dd{display:block;width:min(13rem,80%);margin:.05rem 0 .15rem -.2rem;--dd-delay:.7s;
+ color:color-mix(in srgb,var(--btn) 70%,transparent)}
+.g-dd,.mb-dd{display:block;width:clamp(8rem,16vw,12rem);margin:-.3rem auto .3rem;color:var(--head)}
+.g-dd{--dd-delay:1.2s}
+.mb-dd{--dd-delay:.6s;margin:-.6rem auto 0}
+
+/* --- her prints: a taped stack of polaroids. --pos and --r come from js/profile.js; the top print is the
+   one that answers the cursor (the .pf.is-tilting rule in the profile section). --- */
+.pf-photo{width:clamp(126px,14vw,170px)}
+.pf-photo::before{top:-.6rem;left:50%;width:3.8rem;height:1.15rem;z-index:20;translate:-50% 0;transform:rotate(-4deg)}
+.pf-snaps{position:relative;display:block;width:100%;aspect-ratio:.84;padding:0;border:0;border-radius:3px;
+ background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-snaps:disabled{cursor:default}
+.pf-snap{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;aspect-ratio:auto;
+ padding:7px 7px 24px;border-radius:2px;
+ transform:translate(calc(var(--pos,0) * 4px),calc(var(--pos,0) * 3px)) rotate(var(--r,0deg));
+ transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.pf-snap.is-flicking{transform:translate(115%,-12%) rotate(18deg);transition:transform .3s cubic-bezier(.5,0,.75,0)}
+.pf-badge,.pf-snaps-hint{z-index:21}
+.pf-snaps-hint{position:absolute;left:calc(100% - .3rem);top:-1.3rem;display:flex;flex-direction:column-reverse;
+ align-items:flex-start;gap:.05rem;pointer-events:none;white-space:nowrap;
+ font:700 1.2rem/1 'Dancing Script',cursive;color:var(--btn);transform:rotate(6deg)}
+.pf-snaps-hint .dd{width:2.3rem;margin-left:-.5rem;--dd-delay:1.1s}
+.pf-snaps-hint>span:last-child{animation:pf-rise .5s 1s cubic-bezier(.22,.61,.36,1) backwards}
+
+/* --- the days of us: a ticket stub, notched at both ends, the number big and the clock small --- */
+.pf-days{position:relative;max-width:26rem;margin:0 auto 1.7rem;padding:1rem 1.6rem 1.05rem;text-align:center;
+ background:color-mix(in srgb,var(--btn) 6%,transparent);
+ border:1.5px dashed color-mix(in srgb,var(--btn) 32%,transparent);border-radius:10px;
+ -webkit-mask:radial-gradient(circle at 0 50%,transparent .75rem,#000 .78rem) left/51% 100% no-repeat,
+  radial-gradient(circle at 100% 50%,transparent .75rem,#000 .78rem) right/51% 100% no-repeat;
+ mask:radial-gradient(circle at 0 50%,transparent .75rem,#000 .78rem) left/51% 100% no-repeat,
+  radial-gradient(circle at 100% 50%,transparent .75rem,#000 .78rem) right/51% 100% no-repeat;
+ animation:pf-rise .52s 330ms cubic-bezier(.22,.61,.36,1) backwards}
+.pf-days-big{margin:0;line-height:1}
+.pf-days-n{font:700 clamp(3.4rem,8vw,5rem)/1 'Cormorant Garamond',Georgia,serif;color:var(--btn);
+ font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
+.pf-days-unit{margin-left:.15em;font:700 clamp(1.6rem,3vw,2.1rem)/1 'Dancing Script',cursive;color:var(--btn)}
+.pf-days-clock{margin:.4rem 0 0;font:600 .76rem/1.3 'Quicksand',sans-serif;letter-spacing:.14em;text-transform:uppercase;
+ font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.pf-days-note{margin:.45rem 0 0;font-style:italic;font-size:.98em;line-height:1.4;text-wrap:balance;
+ color:color-mix(in srgb,var(--ink) 88%,transparent)}
+.pf-days-dd{position:absolute;width:1.35rem;color:var(--seal)}
+.pf-days-dd-l{left:1.5rem;top:1rem}
+.pf-days-dd-r{right:1.7rem;top:1.5rem;width:1rem;--dd-delay:.8s}
+.pf-days-dd.is-drawn svg{animation:dd-twinkle 3s ease-in-out 1.6s infinite}
+@keyframes dd-twinkle{50%{transform:scale(.72) rotate(20deg)}}
+
+/* --- what was enclosed: the record player --- */
+.pf-deck{display:flex;align-items:center;gap:clamp(1rem,2.6vw,1.6rem);padding:.8rem 1rem .8rem .8rem;border-radius:16px;
+ background:color-mix(in srgb,var(--btn) 7%,transparent);border:1px solid color-mix(in srgb,var(--btn) 18%,transparent);
+ box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 60%,transparent)}
+/* the label beside the record: what is on, how far in, and the three buttons */
+.pf-now{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:.2rem}
+.pf-now-label{margin:0;font:700 .7rem/1.2 'Quicksand',sans-serif;letter-spacing:.16em;text-transform:uppercase;
+ color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.pf-now-title{margin:0;min-height:1.2em;font:700 clamp(1.4rem,2.4vw,1.75rem)/1.2 'Dancing Script',cursive;color:var(--btn);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-now-bar{height:3px;margin:.15rem 0 .2rem;border-radius:2px;overflow:hidden;background:color-mix(in srgb,var(--btn) 16%,transparent)}
+.pf-now-bar::before{content:"";display:block;height:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:var(--seal);
+ transition:transform .25s linear}
+.pf-now-ctl{display:flex;gap:.45rem}
+.pf-ctl{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;
+ border:1px solid color-mix(in srgb,var(--btn) 28%,transparent);background:color-mix(in srgb,var(--btn) 7%,transparent);color:var(--btn);
+ transition:background-color .18s ease,transform .18s ease}
+.pf-ctl svg{width:18px;height:18px;fill:currentColor}
+.pf-ctl:hover{background:color-mix(in srgb,var(--btn) 15%,transparent);transform:translateY(-1px)}
+.pf-ctl:active{transform:scale(.95)}
+.pf-ctl-play{border-color:var(--btn);background:var(--btn);color:var(--btn-text)}
+.pf-ctl-play:hover{background:var(--btn);filter:brightness(1.18)}
+.pf-ctl-play .i-pause,.pf-tunes.is-playing .pf-ctl-play .i-play{display:none}
+.pf-tunes.is-playing .pf-ctl-play .i-pause{display:inline}
+.pf-record{position:relative;flex:0 0 auto;width:clamp(86px,9vw,104px);aspect-ratio:1;margin-right:.45rem;padding:0;border:0;border-radius:50%;
+ background:none;cursor:pointer}
+.pf-record:disabled{cursor:default}
+.pf-vinyl{position:absolute;inset:0;border-radius:50%;
+ background:radial-gradient(circle,var(--paper) 0 3.5%,var(--seal) 4% 30%,var(--seal-lo) 30.5% 31.5%,transparent 32%),
+  repeating-radial-gradient(circle,var(--screen) 0 1.6px,color-mix(in srgb,var(--screen) 78%,var(--paper)) 2.1px 2.6px);
+ box-shadow:0 10px 18px -8px rgba(var(--sh),.75),0 0 0 2px color-mix(in srgb,var(--screen) 70%,var(--paper));
+ animation:pf-spin 1.8s linear infinite;animation-play-state:paused}
+.pf-vinyl::after{content:"\2665";position:absolute;left:50%;top:24%;translate:-50% 0;font:700 10px/1 'Quicksand',sans-serif;color:var(--paper)}
+/* the light on the record stays put while it turns underneath */
+.pf-record::before{content:"";position:absolute;inset:0;z-index:1;border-radius:50%;pointer-events:none;
+ background:conic-gradient(from 20deg,transparent 0 8%,color-mix(in srgb,var(--paper) 22%,transparent) 13%,transparent 20% 55%,
+  color-mix(in srgb,var(--paper) 16%,transparent) 62%,transparent 70%)}
+.pf-arm{position:absolute;z-index:2;top:-6%;right:-5%;width:5px;height:66%;border-radius:3px;
+ background:linear-gradient(var(--paper),color-mix(in srgb,var(--paper) 70%,var(--btn)));
+ box-shadow:0 2px 4px rgba(var(--sh),.5);transform-origin:50% 4px;transform:rotate(-13deg);
+ transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.pf-arm::before{content:"";position:absolute;left:50%;top:0;width:14px;height:14px;margin:-5px 0 0 -7px;border-radius:50%;
+ background:var(--btn);box-shadow:inset 0 0 0 3px var(--paper)}
+.pf-arm::after{content:"";position:absolute;left:50%;bottom:-6px;width:9px;height:12px;margin-left:-4.5px;border-radius:2px;background:var(--btn)}
+.pf-tunes.is-playing .pf-vinyl{animation-play-state:running}
+.pf-tunes.is-playing .pf-arm{transform:rotate(23deg)}
+.pf-record:not(:disabled):hover .pf-vinyl{box-shadow:0 12px 22px -8px rgba(var(--sh),.8),0 0 0 2px color-mix(in srgb,var(--screen) 70%,var(--paper)),0 0 0 6px color-mix(in srgb,var(--btn) 14%,transparent)}
+@keyframes pf-spin{to{transform:rotate(1turn)}}
+
+/* --- my why: a glass jar of folded notes; one comes up out of it and unfolds --- */
+.pf-why{position:relative;display:flex;flex-direction:column;align-items:center}
+.pf-jar{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 92%;transition:transform .22s ease}
+.pf-jar:hover{transform:translateY(-3px) rotate(-2.5deg)}
+.pf-jar.is-shaking{animation:pf-shake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes pf-shake{20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+.pf-why-note{position:absolute;z-index:5;bottom:calc(100% + .5rem);left:50%;translate:-50% 0;box-sizing:border-box;
+ width:min(17rem,80vw);padding:1.15rem 2.6rem 1.15rem 1.25rem;border-radius:3px;color:var(--ink);
+ background:repeating-linear-gradient(transparent 0 1.55rem,var(--rule) 1.55rem calc(1.55rem + 1px)) 0 .9rem,var(--paper);
+ box-shadow:0 18px 34px -14px rgba(var(--sh),.6),0 0 0 1px color-mix(in srgb,var(--btn) 14%,transparent);
+ transform-origin:50% 100%}
+.pf-why-note::before{top:-.65rem;left:50%;width:4rem;height:1.15rem;translate:-50% 0;transform:rotate(-3deg)}
+.pf-why-note.is-out{animation:pf-note-out .65s cubic-bezier(.2,.8,.3,1.1) both}
+@keyframes pf-note-out{0%{opacity:0;transform:translateY(5rem) scale(.16) rotate(-14deg)}
+ 55%{opacity:1;transform:translateY(-.3rem) scale(.6,.18) rotate(3deg)}100%{transform:none}}
+.pf-why-text{margin:0;font:600 1.12rem/1.55rem 'Cormorant Garamond',Georgia,serif;white-space:pre-line;overflow-wrap:anywhere}
+.pf-why-close{position:absolute;top:.15rem;right:.15rem;width:44px;height:44px;padding:0;border:0;border-radius:50%;
+ background:none;color:var(--btn);font:400 1.6rem/1 'Quicksand',sans-serif;cursor:pointer}
+.pf-why-close:hover{background:color-mix(in srgb,var(--btn) 10%,transparent)}
+
+/* --- memories: every clip a polaroid, taped in at its own slight angle; it straightens and lifts when she
+   points at it --- */
+.grid{gap:28px 24px}
+.grid li:nth-child(4n+1){--tilt:-1.6deg;--tape-r:-4deg}
+.grid li:nth-child(4n+2){--tilt:1.3deg;--tape-r:3deg}
+.grid li:nth-child(4n+3){--tilt:-.7deg;--tape-r:5deg}
+.grid li:nth-child(4n){--tilt:1.8deg;--tape-r:-2deg}
+.slot{padding:10px 10px 14px;gap:.1rem;color:var(--ink);background:var(--paper);border:0;border-radius:3px;
+ transform:rotate(var(--tilt,0deg));
+ box-shadow:0 1px 2px rgba(var(--sh),.2),0 14px 24px -14px rgba(var(--sh),.65);
+ transition:transform .3s cubic-bezier(.2,.8,.3,1),box-shadow .3s}
+.slot:hover,.slot:focus-visible{transform:rotate(0deg) translateY(-6px) scale(1.03);
+ box-shadow:0 2px 4px rgba(var(--sh),.2),0 26px 36px -16px rgba(var(--sh),.7)}
+.slot::after{top:-.6rem;left:50%;width:4.2rem;height:1.2rem;translate:-50% 0;transform:rotate(var(--tape-r,-3deg))}
+.slot .frame{border-radius:1px}
+.slot .name{margin-top:.3rem;font:700 1.4rem/1.15 'Dancing Script',cursive;color:var(--btn)}
+.slot .when{color:color-mix(in srgb,var(--ink) 75%,transparent)}
+
+/* --- the inbox: every slip an envelope with a stamp in its corner and the postmark across it --- */
+.mb-env{padding-right:3.4rem}
+.mb-env::after{content:"\2665";position:absolute;top:.6rem;right:.65rem;width:30px;height:36px;box-sizing:border-box;padding:5px;
+ display:grid;place-items:center;font:700 15px/1 'Quicksand',sans-serif;color:var(--seal);transform:rotate(4deg);
+ background:linear-gradient(var(--petal),var(--petal)) content-box,color-mix(in srgb,var(--fl-tape) 40%,var(--paper));
+ -webkit-mask:linear-gradient(#000 0 0) 3px 3px/calc(100% - 6px) calc(100% - 6px) no-repeat,
+  radial-gradient(circle closest-side,#000 96%,transparent) 0 0/6px 6px round;
+ mask:linear-gradient(#000 0 0) 3px 3px/calc(100% - 6px) calc(100% - 6px) no-repeat,
+  radial-gradient(circle closest-side,#000 96%,transparent) 0 0/6px 6px round}
+.mb-item:nth-child(even) .mb-env::after{content:"\273F";transform:rotate(-3deg)}
+.mb-env::before{content:"";position:absolute;z-index:1;top:.45rem;right:1.7rem;width:40px;height:28px;pointer-events:none;
+ opacity:.45;transform:rotate(-12deg);
+ background:radial-gradient(circle at 70% 50%,transparent 0 9.5px,var(--ink) 10px 11px,transparent 11.6px),
+  repeating-linear-gradient(transparent 0 5px,var(--ink) 5px 6.2px) 0 4px/58% calc(100% - 8px) no-repeat}
+.mb-seal{top:auto;bottom:.7rem;margin-top:0}
+/* a sealed slip is tall enough for the wax seal to sit under the stamp, even with a one-line letter */
+.mb-env.is-sealed{min-height:5.3rem}
+.mb-sheet::before{top:-.7rem;left:50%;width:6.5rem;translate:-50% 0;transform:rotate(-2deg)}
+
+/* --- turning the page: going from one page to the next turns the old one away like a leaf of the book,
+   with the header held still across it. Browsers that cannot do this fade as before (js/common.js). --- */
+@view-transition{navigation:auto}
+.site-header{view-transition-name:site-head}
+::view-transition-old(root){z-index:1;transform-origin:0 50%;animation:pg-turn .62s cubic-bezier(.5,0,.7,.4) both}
+::view-transition-new(root){animation:pg-under .62s cubic-bezier(.25,.7,.3,1) both}
+@keyframes pg-turn{to{opacity:0;transform:perspective(1800px) rotateY(-34deg) translateX(-8%)}}
+@keyframes pg-under{from{opacity:.4;transform:scale(.985)}}
+
+/* --- the red cursor (drawn by S.Bloom in js/common.js in the theme's colours), only with a mouse: an
+   arrow, and a pointing hand over anything she can press --- */
+@media (hover:hover) and (pointer:fine){
+  html.bl-cursor,html.bl-cursor body{cursor:var(--cursor)}
+  html.bl-cursor :is(a[href],button:not(:disabled),[role="button"],[role="tab"],label,summary,select,.pf-tap:not(.is-unknown)){cursor:var(--cursor-on)!important}
+  html.bl-cursor :is(input:not([type="checkbox"],[type="radio"],[type="button"],[type="submit"],[type="file"]),textarea,[contenteditable="true"]){cursor:text!important}
+}
+
+@media (max-width:820px){
+  .pf-snaps-hint{top:-.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .pf-snap,.pf-arm,.pf-jar,.slot{transition:none}
+  .pf-vinyl,.pf-jar.is-shaking,.pf-why-note.is-out,.pf-days,.pf-snaps-hint>span:last-child,.pf-days-dd.is-drawn svg{animation:none}
+  .dd path{transition:none;stroke-dashoffset:0}
+}
+
+/* ==== the open book, the sealed envelope and the small motions (2026-12-23) ==================================
+   Easing used here: --out for anything answering her, --both for things already on the page that move somewhere else,
+   --drawer for paper sliding. Nothing she triggers takes longer than about a third of a second, except the seal.
+   Reduced motion needs no rules of its own here: the one near the top of this file switches off every animation and
+   transition, and what is left is the finished state. */
+:root{--out:cubic-bezier(.23,1,.32,1);--both:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1);
+ --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12H19M13 5.500L19.500 12L13 18.500'/%3E%3C/svg%3E")}
+
+/* ---- her profile, lying open: two pages in a hard cover, meeting at a fold ----
+   .pf itself is the cover; each .pf-page is a sheet of paper, and they swing open on arrival. */
+@media (min-width:1000px){
+  .profile-main{padding-top:2.2vh}
+  .pf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(76rem,100%);padding:13px;border:0;border-radius:10px;perspective:2200px;
+   background:linear-gradient(90deg,transparent calc(50% - 15px),rgba(var(--sh),.55) 50%,transparent calc(50% + 15px)),color-mix(in srgb,var(--btn),rgb(var(--sh)) 50%);
+   box-shadow:0 34px 60px -28px rgba(var(--sh),.8),0 3px 10px rgba(var(--sh),.3),inset 0 1px 0 color-mix(in srgb,var(--paper) 22%,transparent)}
+  .pf::before,.pf::after{content:none}   /* bound, not taped */
+  .pf-page{position:relative;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;padding:clamp(1.3rem,2vw,1.9rem) clamp(1.6rem,2.7vw,2.7rem) clamp(1.2rem,1.7vw,1.7rem);background-color:var(--paper)}
+  /* the shade falls away from the fold, and the leaves underneath show at the outer edge */
+  .pf-her{border-radius:4px 0 0 4px;transform-origin:100% 50%;animation:pf-open-l .85s var(--drawer) backwards;
+   background-image:linear-gradient(270deg,rgba(var(--sh),.26),rgba(var(--sh),.08) 1.6rem,transparent 5rem);
+   box-shadow:-2px 1px 0 -1px color-mix(in srgb,var(--paper) 82%,var(--ink)),-4px 2px 0 -1px var(--paper),-6px 3px 0 -2px color-mix(in srgb,var(--paper) 82%,var(--ink))}
+  .pf-two{border-radius:0 4px 4px 0;transform-origin:0 50%;animation:pf-open-r .85s var(--drawer) backwards;
+   background-image:linear-gradient(90deg,rgba(var(--sh),.2),rgba(var(--sh),.06) 1.6rem,transparent 5rem);
+   box-shadow:2px 1px 0 -1px color-mix(in srgb,var(--paper) 82%,var(--ink)),4px 2px 0 -1px var(--paper),6px 3px 0 -2px color-mix(in srgb,var(--paper) 82%,var(--ink))}
+  .pf-photo{width:clamp(150px,14vw,196px)}
+  .pf-body{margin-block:auto}
+  .pf-days{width:100%;max-width:none;box-sizing:border-box;margin-bottom:.9rem;padding-block:.55rem .7rem}
+  .pf-days-n{font-size:clamp(3.2rem,4.6vw,4rem)}
+  .pf-days-clock{margin-top:.15rem} .pf-days-note{margin-top:.25rem}
+  .pf-enclosed{margin:0;padding:0;border:0}
+  .profile-main .wr{width:min(58rem,94%)}
+}
+@keyframes pf-open-l{from{opacity:0;transform:rotateY(62deg)}40%{opacity:1}}
+@keyframes pf-open-r{from{opacity:0;transform:rotateY(-62deg)}40%{opacity:1}}
+/* each detail with its button beside it, and what the button opens on a line of its own underneath */
+.pf-item{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .9rem}
+.pf-item .pf-line{flex:0 1 auto}
+.pf-item .pf-acts{margin:0}
+.pf-item .pf-form,.pf-item .pf-mood-pick{flex:1 0 100%;margin-top:.2rem}
+@media (max-width:820px){
+  .pf-act{flex:0 1 auto}
+  .pf-head{flex-direction:row;align-items:center;gap:1.4rem} .pf-photo{width:min(136px,37vw)}
+}
+
+/* ---- a new letter in her inbox: a real envelope, sealed. Her tap cracks the wax, the flap lifts and the letter
+   starts to come out; js/inbox.js then starts the film. ---- */
+.mb-sheet.is-sealed{background:none;box-shadow:none;padding:1rem 0 0;min-height:0}
+.mb-sheet.is-sealed::before,.mb-sheet.is-sealed .mb-sheet-top{display:none}
+.mb-sealed{min-height:0;padding-top:1rem}
+.mb-cover{position:relative;width:min(37rem,100%);aspect-ratio:1.56;perspective:1400px;filter:drop-shadow(0 26px 26px rgba(var(--sh),.42))}
+.mb-cover::before{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(var(--env2),color-mix(in srgb,var(--env2) 80%,rgb(var(--sh))))}
+.mb-cover-letter{position:absolute;inset:7% 5% 6%;border-radius:3px;background:repeating-linear-gradient(transparent 0 1.7rem,var(--rule) 1.7rem calc(1.7rem + 1px)) 0 1rem,var(--paper);
+ box-shadow:0 2px 8px rgba(var(--sh),.3);transition:transform .5s var(--drawer) .42s}
+.mb-cover-front{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 -2px 3px rgba(var(--sh),.2))}
+.mb-cover-front polygon{stroke:var(--env-edge);stroke-width:.3}
+.mb-cover-front .side{fill:var(--el)} .mb-cover-front .foot{fill:var(--eb)}
+.mb-cover-flap{position:absolute;left:0;top:0;width:100%;height:58%;clip-path:polygon(0 0,100% 0,53% 97%,50% 100%,47% 97%);transform-origin:50% 0;
+ background:linear-gradient(var(--flap1),var(--flap2) 72%,var(--flap3));transition:transform .5s var(--both) .2s}
+.mb-cover-words{position:absolute;left:0;right:0;bottom:6%;display:flex;flex-direction:column;gap:.35rem;transition:opacity .15s}
+.mb-cover .mb-sealed-text{font-size:clamp(1.15rem,2.5vw,2rem)}
+/* the wax, in two halves so it can crack; whole until then */
+.mb-cover .mb-bigseal{position:absolute;z-index:2;left:50%;top:58%;width:clamp(66px,15%,88px);height:auto;aspect-ratio:1;translate:-50% -50%;background:none;border-radius:50%;box-shadow:none;
+ animation:none;filter:drop-shadow(0 4px 5px var(--seal-shadow))}
+.mb-bigseal::before,.mb-bigseal::after{content:"";position:absolute;inset:0;border-radius:52% 48% 50% 50%/50% 52% 48% 50%;
+ background:radial-gradient(circle,transparent 46%,var(--seal-rim) 48%,transparent 52%),radial-gradient(circle at 35% 30%,var(--seal-hi),var(--seal) 45%,var(--seal-lo));
+ box-shadow:inset 0 -3px 5px var(--seal-shade),inset 0 2px 3px var(--seal-gloss);transition:transform .32s var(--out),opacity .25s ease .14s}
+.mb-bigseal::before{clip-path:polygon(0 0,54% 0,46% 22%,56% 42%,45% 63%,53% 82%,48% 100%,0 100%)}
+.mb-bigseal::after{clip-path:polygon(54% 0,100% 0,100% 100%,48% 100%,53% 82%,45% 63%,56% 42%,46% 22%)}
+.mb-sealed.is-opening .mb-bigseal{pointer-events:none}
+.mb-sealed.is-opening .mb-bigseal::before{transform:translate(-34%,26%) rotate(-24deg);opacity:0}
+.mb-sealed.is-opening .mb-bigseal::after{transform:translate(34%,30%) rotate(21deg);opacity:0}
+/* back to front: the back, the letter, the front, the flap, the wax. Lifted past upright, the flap falls behind the letter. */
+.mb-cover-letter{z-index:1} .mb-cover-front{z-index:2} .mb-cover-flap{z-index:3} .mb-cover-words{z-index:3} .mb-cover .mb-bigseal{z-index:4}
+.mb-sealed.is-opening .mb-cover-flap{transform:rotateX(168deg);z-index:0;transition:transform .5s var(--both) .2s,z-index 0s .46s}
+.mb-sealed.is-opening .mb-cover-letter{transform:translate3d(0,-26%,0)}
+.mb-sealed.is-opening .mb-cover-words{opacity:0}
+
+/* ---- memories: four to a row, two on a phone. The number is written on the print's white edge, not over the picture. ---- */
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.slot{padding:7px 7px 11px}.slot .name{font-size:1.15rem}.slot .when{font-size:.9rem}}
+.slot::before{top:auto;left:auto;right:.65rem;bottom:.6rem;padding:0;background:none;border-radius:0;font-size:.95rem;
+ color:color-mix(in srgb,var(--ink) 62%,transparent)}
+.slot .when{padding-right:1.6rem}
+
+/* ---- the header on a phone: her name and the buttons on one line, the pages on the next ---- */
+@media (max-width:900px){
+  .site-header{grid-template-columns:minmax(0,1fr) auto;justify-items:stretch;gap:.35rem .6rem;padding-block:.5rem .45rem}
+  .hdr-brand{text-align:left}
+  .hdr-nav{grid-row:2;grid-column:1/-1;flex-wrap:nowrap;gap:.25rem}
+  .hdr-link{flex:1 1 0;min-height:40px;padding:.3rem .2rem;display:grid;place-items:center;text-align:center;font-size:.95rem;white-space:nowrap}
+  .hdr-actions{flex-wrap:nowrap;gap:.45rem}
+  .mb-sheet{scroll-margin-top:7.6rem}
+}
+/* the filled pill travels to the page she is going to, across the page turn */
+.hdr-link.is-current{view-transition-name:nav-here}
+::view-transition-group(nav-here){animation-duration:.42s;animation-timing-function:var(--both)}
+
+/* ---- the small motions (js/motion.js) ------------------------------------------------------------------------- */
+/* arrow relay: the arrow leaves to the right and the next one comes in from the left. One drawing, repeated with a gap,
+   sliding behind a window one arrow wide. While a letter is being sent they keep coming. */
+.wr-send::after,button[type="submit"].su-continue::after,a.gate-cta::after{content:"";flex:0 0 auto;width:1.2em;height:1.2em;background:currentColor;
+ -webkit-mask:var(--arrow) 0 0/2.4em 1.2em repeat-x;mask:var(--arrow) 0 0/2.4em 1.2em repeat-x}
+.su-continue{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:46px;border-radius:999px;font-weight:700}
+@keyframes relay{to{-webkit-mask-position:2.4em 0;mask-position:2.4em 0}}
+.wr-send.is-flying::after,.su-continue[aria-busy="true"]::after{animation:relay .7s var(--both) infinite}
+.su-continue:disabled{cursor:progress}
+/* becomes sent: the same button, a tick where the arrow was (S.Motion.sent) */
+.wr-send{white-space:nowrap;overflow:hidden;justify-content:center;transition:transform .18s var(--out),box-shadow .18s ease,background-color .2s ease}
+.wr-send.is-sent{opacity:1;background:var(--seal);color:var(--paper);flex-direction:row-reverse}
+.wr-send.is-sent::after{-webkit-mask:none;mask:none;width:.95em;height:.5em;background:none;border:solid currentColor;border-width:0 0 2.6px 2.6px;border-radius:1px;
+ transform:translateY(-.12em) rotate(-45deg);animation:tick .3s var(--out) .08s backwards}
+@keyframes tick{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-2px)}}
+/* ink: the button fills from the point the pointer came in at, and drains to where it left */
+.gate-cta,.tab,.wr-again,.p-step{position:relative;isolation:isolate;overflow:hidden;--ink-fill:var(--btn);--ink-on:var(--btn-text)}
+.gate-cta::before,.tab::before,.wr-again::before,.p-step::before{content:"";position:absolute;z-index:-1;inset:-2px;pointer-events:none;
+ background:var(--ink-fill);clip-path:circle(0 at var(--ix,50%) var(--iy,50%));transition:clip-path .36s var(--out)}
+.gate-cta,.tab,.wr-again,.p-step{transition:color .2s ease,border-color .2s ease,transform .18s var(--out)}
+.su-icon-upload::before{transition:transform .3s var(--out)}
+/* pen underline: a faint line at rest; a firm one is drawn in from the left and leaves to the right */
+.gate-link{background:linear-gradient(currentColor 0 0) 100% calc(100% - 2px)/0 1.5px no-repeat,
+ linear-gradient(color-mix(in srgb,currentColor 32%,transparent) 0 0) 0 calc(100% - 2px)/100% 1px no-repeat;transition:background-size .28s var(--out),color .2s ease}
+/* letter roll: every letter with its twin waiting underneath */
+.rl{display:inline-block;overflow:hidden;vertical-align:top;white-space:pre}
+.rl span{position:relative;display:inline-block;transition:transform .3s var(--out) calc(var(--i) * 26ms)}
+.rl span::after{content:attr(data-c);position:absolute;left:0;top:100%}
+/* selection hop: one marker per group, sliding to the choice. Only once JS has placed it (.has-pick); .is-live lets it slide. */
+.tabs,.su-moods,.su-icons,.pf-mood-pick{position:relative}
+.has-pick::before{content:"";position:absolute;z-index:0;left:0;top:0;width:var(--hw);height:var(--hh);transform:translate3d(var(--hx),var(--hy),0);pointer-events:none;box-sizing:border-box}
+.has-pick.is-live::before{transition:transform .38s var(--both),width .38s var(--both),height .38s var(--both)}
+.tabs.has-pick::before{border-radius:99px;background:var(--tab-on)}
+.tabs.has-pick .tab[aria-selected="true"]{background:none;border-color:transparent}
+.tab{z-index:1;transition:color .25s ease,border-color .2s ease}
+.su-moods.has-pick::before,.su-icons.has-pick::before,.pf-mood-pick.has-pick::before{border-radius:50%;box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--btn)}
+.has-pick .su-mood[aria-pressed="true"] img,.has-pick .su-icon[aria-pressed="true"]{box-shadow:none}
+.has-pick .su-mood[aria-pressed="true"],.has-pick .su-icon[aria-pressed="true"]{transform:none}
+.su-icon[aria-pressed="true"]{overflow:visible}   /* the tick hangs over the edge */
+/* closing corners: the photo corners come in and hold the print */
+.corners{position:absolute;inset:7px;z-index:2;pointer-events:none;opacity:0;transform:scale(1.12);transition:transform .28s var(--out),opacity .18s ease;--c:var(--paper);
+ background:linear-gradient(var(--c) 0 0) 0 0/18px 3px,linear-gradient(var(--c) 0 0) 0 0/3px 18px,linear-gradient(var(--c) 0 0) 100% 0/18px 3px,linear-gradient(var(--c) 0 0) 100% 0/3px 18px,
+  linear-gradient(var(--c) 0 0) 0 100%/18px 3px,linear-gradient(var(--c) 0 0) 0 100%/3px 18px,linear-gradient(var(--c) 0 0) 100% 100%/18px 3px,linear-gradient(var(--c) 0 0) 100% 100%/3px 18px;background-repeat:no-repeat;
+ filter:drop-shadow(0 1px 2px rgba(var(--sh),.6))}
+.slot:focus-visible .corners{opacity:1;transform:none}
+/* traced outline: a bright line runs once round the edge of "play it again" */
+@property --turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+.mb-replay{position:relative}
+.mb-replay::after{content:"";position:absolute;inset:-1px;padding:2px;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s ease;
+ background:conic-gradient(from var(--turn),transparent 0 62%,var(--seal) 88%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@keyframes trace{to{--turn:360deg}}
+/* lift and tilt: a link that leaves for somewhere else turns its arrow up and out */
+.p-fallback a{display:inline-flex;align-items:center;gap:.5rem;transition:transform .18s var(--out)}
+.p-fallback a::after{content:"";width:1em;height:1em;background:currentColor;-webkit-mask:var(--arrow) 0 0/2em 1em no-repeat;mask:var(--arrow) 0 0/2em 1em no-repeat;transition:transform .22s var(--out)}
+/* the ring round the red cursor. js/motion.js moves .ring; its ::before opens and closes, so the two never fight. */
+.ring{position:fixed;z-index:200;left:0;top:0;width:0;height:0;pointer-events:none}
+.ring::before{content:"";position:absolute;left:-23px;top:-23px;width:46px;height:46px;box-sizing:border-box;border-radius:50%;opacity:0;transform:scale(.45);
+ background:color-mix(in srgb,var(--seal) 13%,transparent);border:1.5px solid color-mix(in srgb,var(--seal) 75%,transparent);transition:transform .24s var(--out),opacity .16s ease}
+.ring.is-open::before{opacity:1;transform:none}
+.ring.is-down::before{transform:scale(.78);background:color-mix(in srgb,var(--seal) 30%,transparent)}
+/* pointer hovers only with a mouse: on a touch screen they would stick after a tap */
+@media (hover:hover) and (pointer:fine){
+  .wr-send:not(:disabled):hover::after,button[type="submit"].su-continue:not(:disabled):hover::after,a.gate-cta:hover::after{-webkit-mask-position:2.4em 0;mask-position:2.4em 0;
+   transition:-webkit-mask-position .38s var(--both),mask-position .38s var(--both)}
+  /* the change buttons: the chip fills the button and its drawing does its job */
+  .pf-act:hover,.pf-item:has(.pf-tap:hover) .pf-act:first-child,.pf-salute:has(.pf-tap:hover) .pf-act{color:var(--btn-text)}
+  .pf-act:hover::before,.pf-item:has(.pf-tap:hover) .pf-act:first-child::before,.pf-salute:has(.pf-tap:hover) .pf-act::before{clip-path:circle(150% at 24px 50%)}
+  .pf-act:not(:active):hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--edge),0 12px 18px -9px rgba(var(--sh),.6)}
+  .pf-act:hover .i-line{stroke-dashoffset:0}
+  .pf-act[data-icon="pen"]:hover .i-go{transform:translate(2.5px,-1.5px) rotate(-9deg)}
+  .pf-act[data-icon="mood"]:hover .i-go{transform:rotate(-14deg)} .pf-act:hover .i-wink{transform:scaleY(.12)}
+  .pf-act[data-icon="key"]:hover .i-go{transform:rotate(90deg)}
+  .pf-act:not(.is-on):hover .i-lid{transform:scaleY(.62);opacity:1} .pf-act:not(.is-on):hover .i-shut{opacity:0}
+  .pf-act.is-on:hover .i-lid{transform:scaleY(0);opacity:0} .pf-act.is-on:hover .i-shut{opacity:1}
+  .pf-moodbtn:hover img{border-color:var(--btn);transform:translateY(-3px) rotate(-4deg)}
+  .pf-save:not(:active,.is-done):hover{transform:translateY(-1px);box-shadow:0 4px 0 color-mix(in srgb,var(--btn) 60%,rgb(var(--sh))),0 12px 18px -9px rgba(var(--sh),.7)}
+  .gate-cta:hover,.wr-again:hover,.p-step:hover{color:var(--ink-on);border-color:var(--btn);background-color:transparent;transform:none;box-shadow:none}
+  .tab:not([aria-selected="true"]):hover{color:var(--tab-on-ink)}
+  .tab{--ink-fill:var(--tab-on)}
+  .gate-cta:hover::before,.tab:not([aria-selected="true"]):hover::before,.wr-again:hover::before,.p-step:hover::before{clip-path:circle(150% at var(--ix,50%) var(--iy,50%))}
+  .gate-link:hover{background-size:100% 1.5px,100% 1px;background-position:0 calc(100% - 2px),0 calc(100% - 2px)}
+  .hdr-link:not(.is-current,.is-locked):hover .rl span{transform:translateY(-100%)}
+  .slot:hover .corners{opacity:1;transform:none}
+  .mb-replay:hover::after{opacity:1;animation:trace .9s var(--both)}
+  .p-fallback a:hover{transform:translateY(-2px)} .p-fallback a:hover::after{transform:rotate(-45deg)}
+  .su-icon-upload:not(.has-photo):hover::before{transform:rotate(90deg)}
+}
+
+/* On a phone the two round buttons float at the top right: the sign-up card starts below them, not under them. */
+@media (max-width:767px){.signup:not(.gate){padding-top:calc(env(safe-area-inset-top,0px) + 66px)}}
+
+
+/* ==== the desk (2026-12-24) =================================================================
+   What her pages lie on (js/desk.js): a faint flower print, bouquets growing in from the corners, scraps of paper round
+   the sides. First in the body and never above 0, so everything else is on top of it. The middle is kept calm: the
+   print fades out towards it, because the titles sit straight on the background there. */
+.desk{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict;--dk-line:color-mix(in srgb,var(--head) 40%,var(--bg));--dk-green:color-mix(in srgb,var(--fl-stem) 58%,var(--bg));--dk-print:.13;
+ --dk-soft:.46}   /* how strong the flowers and scraps are: 1 is full, 0 is gone. The petals are cream with a blush, not red: red faded over teal goes grey */
+.desk::before{content:"";position:absolute;inset:0;background:var(--paper);opacity:var(--dk-print);
+ -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 210 210'><g fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(36 44) rotate(10) scale(1.15)'><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(0)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(72)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(144)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(216)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(288)'/><circle r='2'/></g><g transform='translate(88 46) rotate(24)'><path d='M0 18C1 6 -1 -4 0 -16M0 8C-8 6 -10 0 -9 -4C-4 -3 -1 2 0 8M0 1C8 -1 10 -7 9 -11C4 -10 1 -5 0 1M0 -7C-6 -9 -7 -14 -6 -17C-2 -16 0 -12 0 -7'/></g><path transform='translate(140 38) rotate(-14) scale(1)' d='M0 11C-13 2 -13 -8 -6.5 -9.5C-3 -10 -1 -8 0 -5C1 -8 3 -10 6.5 -9.5C13 -8 13 2 0 11Z'/><g transform='translate(186 48) rotate(-30)'><path d='M0 18C1 6 -1 -4 0 -16M0 8C-8 6 -10 0 -9 -4C-4 -3 -1 2 0 8M0 1C8 -1 10 -7 9 -11C4 -10 1 -5 0 1M0 -7C-6 -9 -7 -14 -6 -17C-2 -16 0 -12 0 -7'/></g><g transform='translate(52 146) rotate(-12)'><path d='M-15 -10H15V10H-15ZM-15 -10L0 2L15 -10'/></g><g transform='translate(152 102) rotate(30) scale(1.25)'><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(0)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(72)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(144)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(216)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(288)'/><circle r='2'/></g><g transform='translate(104 112) rotate(-52)'><path d='M0 18C1 6 -1 -4 0 -16M0 8C-8 6 -10 0 -9 -4C-4 -3 -1 2 0 8M0 1C8 -1 10 -7 9 -11C4 -10 1 -5 0 1M0 -7C-6 -9 -7 -14 -6 -17C-2 -16 0 -12 0 -7'/></g><path transform='translate(18 128) rotate(16) scale(0.7)' d='M0 11C-13 2 -13 -8 -6.5 -9.5C-3 -10 -1 -8 0 -5C1 -8 3 -10 6.5 -9.5C13 -8 13 2 0 11Z'/><g transform='translate(150 172) rotate(16)'><path d='M0 18C1 6 -1 -4 0 -16M0 8C-8 6 -10 0 -9 -4C-4 -3 -1 2 0 8M0 1C8 -1 10 -7 9 -11C4 -10 1 -5 0 1M0 -7C-6 -9 -7 -14 -6 -17C-2 -16 0 -12 0 -7'/></g><g transform='translate(100 164) rotate(0) scale(0.95)'><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(0)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(72)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(144)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(216)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(288)'/><circle r='2'/></g><path transform='translate(192 128) rotate(20) scale(0.8)' d='M0 11C-13 2 -13 -8 -6.5 -9.5C-3 -10 -1 -8 0 -5C1 -8 3 -10 6.5 -9.5C13 -8 13 2 0 11Z'/><g transform='translate(16 196) rotate(60)'><path d='M0 18C1 6 -1 -4 0 -16M0 8C-8 6 -10 0 -9 -4C-4 -3 -1 2 0 8M0 1C8 -1 10 -7 9 -11C4 -10 1 -5 0 1M0 -7C-6 -9 -7 -14 -6 -17C-2 -16 0 -12 0 -7'/></g></g><circle cx='62' cy='20' r='1.3' fill='%23000'/><circle cx='112' cy='66' r='1.3' fill='%23000'/><circle cx='20' cy='92' r='1.3' fill='%23000'/><circle cx='164' cy='20' r='1.3' fill='%23000'/><circle cx='190' cy='84' r='1.3' fill='%23000'/><circle cx='74' cy='122' r='1.3' fill='%23000'/><circle cx='128' cy='142' r='1.3' fill='%23000'/><circle cx='36' cy='176' r='1.3' fill='%23000'/><circle cx='186' cy='166' r='1.3' fill='%23000'/><circle cx='100' cy='190' r='1.3' fill='%23000'/></svg>") 50% 0/220px 220px,radial-gradient(ellipse 62% 58% at 50% 46%,rgba(0,0,0,.34) 30%,#000 100%);-webkit-mask-composite:source-in;
+ mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 210 210'><g fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(36 44) rotate(10) scale(1.15)'><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(0)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(72)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(144)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(216)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(288)'/><circle r='2'/></g><g transform='translate(88 46) rotate(24)'><path d='M0 18C1 6 -1 -4 0 -16M0 8C-8 6 -10 0 -9 -4C-4 -3 -1 2 0 8M0 1C8 -1 10 -7 9 -11C4 -10 1 -5 0 1M0 -7C-6 -9 -7 -14 -6 -17C-2 -16 0 -12 0 -7'/></g><path transform='translate(140 38) rotate(-14) scale(1)' d='M0 11C-13 2 -13 -8 -6.5 -9.5C-3 -10 -1 -8 0 -5C1 -8 3 -10 6.5 -9.5C13 -8 13 2 0 11Z'/><g transform='translate(186 48) rotate(-30)'><path d='M0 18C1 6 -1 -4 0 -16M0 8C-8 6 -10 0 -9 -4C-4 -3 -1 2 0 8M0 1C8 -1 10 -7 9 -11C4 -10 1 -5 0 1M0 -7C-6 -9 -7 -14 -6 -17C-2 -16 0 -12 0 -7'/></g><g transform='translate(52 146) rotate(-12)'><path d='M-15 -10H15V10H-15ZM-15 -10L0 2L15 -10'/></g><g transform='translate(152 102) rotate(30) scale(1.25)'><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(0)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(72)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(144)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(216)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(288)'/><circle r='2'/></g><g transform='translate(104 112) rotate(-52)'><path d='M0 18C1 6 -1 -4 0 -16M0 8C-8 6 -10 0 -9 -4C-4 -3 -1 2 0 8M0 1C8 -1 10 -7 9 -11C4 -10 1 -5 0 1M0 -7C-6 -9 -7 -14 -6 -17C-2 -16 0 -12 0 -7'/></g><path transform='translate(18 128) rotate(16) scale(0.7)' d='M0 11C-13 2 -13 -8 -6.5 -9.5C-3 -10 -1 -8 0 -5C1 -8 3 -10 6.5 -9.5C13 -8 13 2 0 11Z'/><g transform='translate(150 172) rotate(16)'><path d='M0 18C1 6 -1 -4 0 -16M0 8C-8 6 -10 0 -9 -4C-4 -3 -1 2 0 8M0 1C8 -1 10 -7 9 -11C4 -10 1 -5 0 1M0 -7C-6 -9 -7 -14 -6 -17C-2 -16 0 -12 0 -7'/></g><g transform='translate(100 164) rotate(0) scale(0.95)'><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(0)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(72)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(144)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(216)'/><path d='M0 -3C-5 -7 -4 -14 0 -15C4 -14 5 -7 0 -3Z' transform='rotate(288)'/><circle r='2'/></g><path transform='translate(192 128) rotate(20) scale(0.8)' d='M0 11C-13 2 -13 -8 -6.5 -9.5C-3 -10 -1 -8 0 -5C1 -8 3 -10 6.5 -9.5C13 -8 13 2 0 11Z'/><g transform='translate(16 196) rotate(60)'><path d='M0 18C1 6 -1 -4 0 -16M0 8C-8 6 -10 0 -9 -4C-4 -3 -1 2 0 8M0 1C8 -1 10 -7 9 -11C4 -10 1 -5 0 1M0 -7C-6 -9 -7 -14 -6 -17C-2 -16 0 -12 0 -7'/></g></g><circle cx='62' cy='20' r='1.3' fill='%23000'/><circle cx='112' cy='66' r='1.3' fill='%23000'/><circle cx='20' cy='92' r='1.3' fill='%23000'/><circle cx='164' cy='20' r='1.3' fill='%23000'/><circle cx='190' cy='84' r='1.3' fill='%23000'/><circle cx='74' cy='122' r='1.3' fill='%23000'/><circle cx='128' cy='142' r='1.3' fill='%23000'/><circle cx='36' cy='176' r='1.3' fill='%23000'/><circle cx='186' cy='166' r='1.3' fill='%23000'/><circle cx='100' cy='190' r='1.3' fill='%23000'/></svg>") 50% 0/220px 220px intersect,radial-gradient(ellipse 62% 58% at 50% 46%,rgba(0,0,0,.34) 30%,#000 100%)}
+.dk{position:absolute;display:block}
+.dk svg{display:block;width:100%;height:100%;overflow:visible}
+.dk-bunch{opacity:var(--dk-soft);width:clamp(210px,33vw,480px);aspect-ratio:1;--fx:1;--fy:1;transform:scale(var(--fx),var(--fy));transform-origin:50% 50%}
+.dk-bl{left:-14px;bottom:-16px} .dk-br{right:-14px;bottom:-22px;--fx:-1;width:clamp(180px,27vw,400px)}
+.dk-tl{left:-14px;top:-14px;--fy:-1;width:clamp(140px,20vw,290px)} .dk-tr{right:-12px;top:-12px;--fx:-1;--fy:-1;width:clamp(170px,26vw,380px)}
+.site .dk-tl,.site .dk-tr{top:44px}
+/* a breath of air: each bouquet leans from its own corner, slowly, never two in step */
+.dk-bunch svg{transform-origin:0 100%;animation:dk-sway 9s ease-in-out infinite alternate}
+.dk-br svg{animation-duration:11s;animation-delay:-4s} .dk-tl svg{animation-duration:10s;animation-delay:-7s} .dk-tr svg{animation-duration:12s;animation-delay:-2s}
+@keyframes dk-sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.3deg)}}
+.desk path,.desk circle,.desk rect{stroke:var(--dk-line);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.desk .dk-a{fill:color-mix(in srgb,var(--paper) 72%,var(--petal))} .desk .dk-b{fill:var(--petal)}
+.desk .dk-c{fill:color-mix(in srgb,var(--seal-hi) 9%,var(--paper))} .desk .dk-d{fill:color-mix(in srgb,var(--seal-hi) 27%,var(--paper))}
+.desk .dk-eye{fill:var(--flap3)} .desk .dk-berry{fill:color-mix(in srgb,var(--seal-hi) 27%,var(--paper))}
+.desk .dk-leaf{fill:var(--dk-green)} .desk .dk-leaf-2{fill:color-mix(in srgb,var(--petal) 45%,var(--dk-green))}
+.desk .dk-stem{stroke:color-mix(in srgb,var(--fl-stem) 70%,var(--head));stroke-width:2.2} .desk .dk-vein{stroke-width:.9;opacity:.55}
+/* the scraps */
+.dk-bit{height:auto;opacity:calc(var(--dk-soft) * .72);filter:drop-shadow(0 5px 7px rgba(var(--sh),.28))}
+.desk .dk-paper{fill:var(--paper);stroke:none} .desk .dk-perf{stroke:var(--paper);stroke-width:7;stroke-dasharray:0 9.5}
+.desk .dk-frame{fill:color-mix(in srgb,var(--petal) 55%,var(--paper));stroke-width:1} .desk .dk-pic{fill:color-mix(in srgb,var(--petal) 60%,var(--bg));stroke:none}
+.desk .dk-rule{stroke:color-mix(in srgb,var(--btn) 26%,transparent)} .desk .dk-red,.desk .dk-seal{fill:color-mix(in srgb,var(--seal-hi) 38%,var(--paper));stroke:none} .desk .dk-seal-in{fill:var(--paper);stroke:none}
+.desk .dk-env{fill:var(--env1);stroke:var(--env-edge)} .desk .dk-env-2{stroke:var(--env-edge)}
+.desk .dk-mark{stroke:var(--head);stroke-width:2;opacity:.42} .desk .dk-mark-in{stroke-width:1.6}
+.dk-b1{width:190px;left:-58px;top:37%;transform:rotate(-13deg)} .dk-b2{width:76px;left:7.5vw;top:47%;transform:rotate(9deg)} .dk-b3{width:170px;left:1.5vw;top:26%;transform:rotate(-18deg);filter:none}
+.dk-b4{width:168px;right:-40px;top:39%;transform:rotate(14deg)} .dk-b5{width:112px;right:6.5vw;top:25%;transform:rotate(-8deg)} .dk-b6{width:74px;right:2.4vw;top:56%;transform:rotate(-12deg)} .dk-b7{width:170px;right:3vw;top:49%;transform:rotate(9deg);filter:none}
+/* the question page keeps its quiet: only the flowers, dimmed with the rest of the room */
+.proposal .dk-bit{display:none} .proposal .dk-bunch{opacity:.17} .proposal .desk{--dk-print:.05}
+@media (max-width:820px){
+ .desk{--dk-print:.14} .desk::before{-webkit-mask-size:170px 170px,auto;mask-size:170px 170px,auto}
+ .dk-b2,.dk-b3,.dk-b5,.dk-b7{display:none} .dk-bunch,.dk-tl,.dk-tr{width:clamp(140px,34vw,280px)} .dk-b1{width:130px;left:-62px} .dk-b4{width:112px;right:-52px;top:52%} .dk-b6{width:54px;right:auto;left:-14px;top:58%}
+}
+:root[data-theme="dark"] .desk{--dk-print:.045;--dk-soft:.29}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .desk{--dk-print:.045;--dk-soft:.29}}
+
+/* ==== the garden at the foot of her profile (2026-12-24) =====================================
+   The page is torn away at the bottom and there is a pixel garden behind it: a big heart in the flowers, me at
+   one side of it and the jar of whys on its stump at the other. js/garden.js draws it on squared paper; --u is how big one square is on
+   screen, always whole pixels so the squares stay sharp. The layers (.gd-l) are folded flat until she gets there, then
+   stand up one after another. It runs to the edges of the paper, so it takes back the page's own padding (--gx, --gb). */
+.pf-garden{--u:3px;--gx:clamp(1.3rem,3.6vw,3.1rem);--gb:clamp(1.5rem,2.6vw,2.2rem);--gh:336px;
+ --gd-air:color-mix(in srgb,var(--petal) 82%,var(--bg-hi));--gd-low:color-mix(in srgb,var(--petal) 34%,var(--paper));--gd-1:color-mix(in srgb,var(--fl-stem) 17%,var(--petal));--gd-2:color-mix(in srgb,var(--fl-stem) 34%,var(--petal));
+ --gd-ln:color-mix(in srgb,var(--btn) 52%,var(--petal));--gd-pink:color-mix(in srgb,var(--seal-hi) 30%,var(--paper));
+ --torn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 15' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M0 15V9H9V6H21V9H30V3H45V6H57V9H66V6H75V3H87V6H102V9H114V6H126V3H138V6H150V9H162V6H177V3H186V6H201V9H213V6H225V9H240V15Z'/%3E%3C/svg%3E");
+ --me:clamp(132px,22vw,172px);--gap:168px;--off:0px;   /* how wide I am; how much of the heart is left clear between me and the jar; how far the heart moves over to stay between us */
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--gap) minmax(0,1fr);align-items:end;min-height:var(--gh);
+ margin:1.3rem calc(var(--gx) * -1) calc(var(--gb) * -1);padding:0 1rem 15px;box-sizing:border-box}
+/* the torn edge, in steps: the thicker core of the paper, then the scene a little inside it */
+.pf-garden::before,.gd-back{position:absolute;inset:0;border-radius:0 0 3px 3px;
+ -webkit-mask:var(--torn) 0 0/240px 15px repeat-x,linear-gradient(#000 0 0) 0 14.5px no-repeat;mask:var(--torn) 0 0/240px 15px repeat-x,linear-gradient(#000 0 0) 0 14.5px no-repeat}
+.pf-garden::before{content:"";background:color-mix(in srgb,var(--paper) 55%,var(--fl-tape))}
+.gd-back{top:6px;overflow:hidden;-webkit-mask-position:60px 0,0 14.5px;mask-position:60px 0,0 14.5px;
+ background:linear-gradient(var(--gd-air) 0 22%,color-mix(in srgb,var(--gd-air) 72%,var(--gd-low)) 0 40%,color-mix(in srgb,var(--gd-air) 44%,var(--gd-low)) 0 56%,color-mix(in srgb,var(--gd-air) 20%,var(--gd-low)) 0 70%,var(--gd-low) 0)}
+.gd-front{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;border-radius:0 0 3px 3px}
+.px{display:block;width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u))}
+.gd-back>div{position:absolute;bottom:0;left:calc(50% - 118 * var(--u))}
+.gd-back .gd-love{bottom:9px} .gd-back .gd-love,.gd-back .gd-string{left:calc(50% - 118 * var(--u) + var(--off))}
+.gd-back .gd-sparks{bottom:auto;top:12px} .gd-back .gd-clouds{bottom:auto;top:42px} .gd-back .gd-string{bottom:auto;top:12px}
+.gd-front>div{position:absolute;bottom:0;width:50%;overflow:hidden} .gd-bed-l{left:0} .gd-bed-r{right:0} .gd-bed-r .px{float:right}
+/* the colours of the squares */
+.q-o{fill:var(--gd-ln)} .q-O{fill:var(--btn)} .q-w{fill:var(--paper)} .q-s{fill:color-mix(in srgb,var(--petal) 62%,var(--paper))}
+.q-p{fill:color-mix(in srgb,var(--seal-hi) 20%,var(--paper))} .q-P{fill:color-mix(in srgb,var(--seal-hi) 42%,var(--paper))} .q-r{fill:color-mix(in srgb,var(--seal-hi) 72%,var(--paper))} .q-R{fill:var(--seal-hi)} .q-e{fill:var(--seal)}
+.q-h{fill:var(--gd-pink)} .q-H{fill:color-mix(in srgb,var(--seal-hi) 14%,var(--paper))}
+.q-m{fill:var(--petal)} .q-n{fill:color-mix(in srgb,var(--bg-hi) 70%,var(--petal))} .q-y{fill:color-mix(in srgb,var(--fl-tape) 62%,var(--paper))} .q-Y{fill:var(--fl-tape)}
+.q-b{fill:color-mix(in srgb,var(--fl-tape) 84%,var(--ink))} .q-B{fill:color-mix(in srgb,var(--fl-tape) 56%,var(--ink))}
+.q-g{fill:color-mix(in srgb,var(--fl-stem) 48%,var(--petal))} .q-t,.q-G{fill:color-mix(in srgb,var(--fl-stem) 66%,var(--bg))}
+.q-1{fill:var(--gd-1)} .q-2,.q-3{fill:var(--gd-2)} .q-4{fill:color-mix(in srgb,var(--fl-stem) 48%,var(--petal))} .q-l{fill:color-mix(in srgb,var(--gd-1) 55%,var(--paper))}
+/* who and what stands in it. No z-index on the jar's holder: the jar stands behind the front flowers, its words
+   in front */
+.pf-why{grid-column:3;justify-self:start}
+.pf-jar{position:relative;z-index:2;width:auto;margin-bottom:calc(var(--u) * -4)}
+.gd-stump{position:relative;z-index:1}
+.pf-us{grid-column:1;justify-self:end;z-index:4;width:var(--me);transition:transform .24s steps(4)}
+.pf-us:hover{transform:translateY(-9px)}
+/* a pixel panel: an edge with its corners knocked off, light on two sides and shade on the other two */
+.pf-why-cap{font-family:'Pixelify Sans','Quicksand',sans-serif;color:var(--btn);background:var(--paper);
+ box-shadow:0 -3px 0 var(--btn),0 3px 0 var(--btn),-3px 0 0 var(--btn),3px 0 0 var(--btn),inset -3px -3px 0 color-mix(in srgb,var(--fl-tape) 50%,var(--paper))}
+.pf-why-cap{position:absolute;z-index:4;left:50%;bottom:6px;margin:0;padding:.05em .5em .2em;translate:-50% 0;white-space:nowrap;font-weight:600;font-size:1.15rem;line-height:1.2}
+/* standing up, once, a few frames at a time */
+.is-rising .gd-l{transition:transform .7s steps(9),opacity .2s;transition-delay:calc(var(--i,4) * 75ms)}
+/* the jar is up before the front flowers come: while it moves, its words cannot sit in front of anything */
+.is-rising .pf-why{transition-duration:.45s,.2s;transition-delay:120ms}
+.is-folded .gd-l{opacity:0;transform:translateY(38%)} .is-folded .gd-string{transform:translateY(-100%)}
+/* two pictures taking turns, the way a game does it; without motion only the first one shows */
+.gd-b{position:absolute;top:0;opacity:0} .gd-bed-r .gd-b{right:0}
+.gd-a{animation:gd-turns 1.6s steps(1) infinite} .gd-b{animation:gd-turns 1.6s steps(1) -.8s infinite}
+.gd-bed-r .px{animation-duration:2s} .gd-bed-r .gd-b{animation-delay:-1s} .gd-sparks .px{animation-duration:2.8s} .gd-sparks .gd-b{animation-delay:-1.4s}
+@keyframes gd-turns{0%{opacity:1}50%,100%{opacity:0}}
+.gd-clouds .px{animation:gd-drift 24s steps(8) infinite alternate}
+@keyframes gd-drift{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+/* night in the dark theme */
+:root[data-theme="dark"] .pf-garden{--gd-air:var(--bg);--gd-low:color-mix(in srgb,var(--bg) 58%,var(--fl-stem));--gd-1:color-mix(in srgb,var(--fl-stem) 84%,var(--bg));--gd-2:color-mix(in srgb,var(--fl-stem) 66%,var(--petal))}
+:root[data-theme="dark"] .gd-clouds .q-w{fill:var(--fl-stem)} :root[data-theme="dark"] .gd-clouds .q-s{fill:color-mix(in srgb,var(--fl-stem) 60%,var(--bg))}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .pf-garden{--gd-air:var(--bg);--gd-low:color-mix(in srgb,var(--bg) 58%,var(--fl-stem));--gd-1:color-mix(in srgb,var(--fl-stem) 84%,var(--bg));--gd-2:color-mix(in srgb,var(--fl-stem) 66%,var(--petal))}
+ :root:not([data-theme="light"]) .gd-clouds .q-w{fill:var(--fl-stem)} :root:not([data-theme="light"]) .gd-clouds .q-s{fill:color-mix(in srgb,var(--fl-stem) 60%,var(--bg))}
+}
+@media (max-width:820px){.pf-garden{--gx:1.2rem;--gb:1.7rem}}
+@media (max-width:560px){
+ .pf-garden{--u:2px;--me:132px;--gh:300px;--gap:112px;padding:0 .3rem 14px}
+ .gd-back .gd-love{--u:3px;left:calc(50% - 354px + var(--off))} .pf-why-cap{font-size:1rem}
+ .gd-front>div{bottom:-16px}   /* lower, so the jar shows */
+}
+@media (min-width:1000px){
+ .pf-garden{--gx:clamp(1.6rem,2.7vw,2.7rem);--gb:clamp(1.2rem,1.7vw,1.7rem);--gh:294px;--me:148px;flex:1 0 auto;margin-top:1rem}
+ .gd-back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--sh),.24),rgba(var(--sh),.07) 1.6rem,transparent 5rem)}   /* the fold's shade */
+}
+/* too narrow for even sides: me, the gap and the jar sit close together and the heart moves over to stay between us; we
+   both stand in front of the flowers here, or they cover us */
+@media (max-width:560px),(min-width:1000px) and (max-width:1199px){
+ .pf-garden{grid-template-columns:auto var(--gap) auto;justify-content:center;--off:calc((var(--me) - 40 * var(--u)) / 2)}
+ .pf-why{z-index:4} .pf-why-note{left:auto;right:0;translate:0;transform-origin:82% 100%}   /* the jar is near the edge: its note opens over the heart */
+}
+@media (min-width:1000px) and (max-width:1199px){.pf-garden{--gap:124px} .gd-front>div{bottom:-15px}}
+
+/* ==== the two of us, at the very bottom of her profile (2026-12-24) ====
+   A close-up strip, 68 by 36 squares, taped down like a print. Its width goes in steps of 68px so that every
+   square is a whole number of pixels; the line before it is for a browser without round(). */
+.pf-cheek{position:relative;margin:.8rem 0 0;padding:clamp(.45rem,1.1vw,.85rem);border-radius:4px;background:var(--paper);
+ box-shadow:0 22px 40px -24px rgba(var(--sh),.55),0 2px 6px rgba(var(--sh),.14)}
+.pf-cheek::before{top:-.75rem;left:50%;translate:-50% 0;transform:rotate(-3deg)}
+.pf-cheek-pic{position:relative;width:min(88vw,748px);width:round(down,min(88vw,748px),68px)}
+.pf-cheek-pic img{display:block;width:100%;height:auto;image-rendering:pixelated}
+/* my eye is open for most of the time, then I wink and the heart hops. Point at us and I keep winking. */
+.pf-cheek-pic .pf-cheek-open{position:absolute;inset:0;opacity:0;animation:pf-wink 5s steps(1) infinite}
+.pf-cheek:hover .pf-cheek-open{animation:none}
+@keyframes pf-wink{0%{opacity:1}70%,100%{opacity:0}}
+
+/* a long laugh in a clip's title wraps instead of running off its card */
+.slot .name,.p-text h3{overflow-wrap:anywhere}
+
+/* ==== christmas on her profile (2026-12-24) ====
+   Drawn by js/christmas.js, which puts .is-xmas on <body>; with CONFIG.profile.christmas blank none of this is used.
+   Three colours the two palettes do not have, the same in both themes: pine, gold and the glow round a lit bulb. */
+.is-xmas{--xm-pine:#3f7a5c;--xm-pine-lo:#2f6049;--xm-gold:#f0bf5a;--xm-glow:rgba(255,226,150,.34);--u:3px}
+.is-xmas .q-J{fill:var(--xm-gold)} .is-xmas .q-K{fill:var(--xm-pine)} .is-xmas .q-k{fill:var(--xm-pine-lo)} .is-xmas .q-x{fill:var(--xm-glow)} .is-xmas .q-X{fill:color-mix(in srgb,var(--xm-gold) 62%,transparent)}
+.is-xmas .q-W{fill:#fff} .is-xmas .q-E{fill:var(--seal-lo)}
+.is-xmas .profile-main{z-index:2;padding-bottom:calc(17 * var(--u))} .is-xmas .site-footer{position:relative;z-index:1}
+/* lights: every other bulb, then the ones between (.gd-a and .gd-b, as the garden's flowers) */
+.xm-lights{position:relative;height:calc(17 * var(--u));overflow:hidden;pointer-events:none}
+.xm-lights .px,.xm-ground .px{position:absolute;left:50%;margin-left:calc(var(--w) * var(--u) / -2)}
+.xm-lights .px{top:0} .xm-ground .px{bottom:0;top:auto}
+.xm-lights .gd-a,.xm-lights .gd-b,.xm-ground .gd-a,.xm-ground .gd-b{animation-duration:2.4s} .xm-lights .gd-b,.xm-ground .gd-b{animation-delay:-1.2s}
+.xm-lights .px:first-child .q-R,.xm-lights .px:first-child .q-J,.xm-lights .px:first-child .q-K,.xm-lights .px:first-child .q-w,.xm-lights .px:first-child .q-n{filter:brightness(.82)}   /* off */
+.xm-top{position:absolute;top:0;left:0;right:0;z-index:6}
+/* the hats sit on the picture's own squares: 68 across, 36 down. The picture is only as big as lets her see all of it,
+   from the hats to the snow, on one screen */
+.is-xmas .pf-cheek{--pic:min(88vw,748px,max(544px,(100vh - 300px) * 1.36));margin-top:calc(var(--pic) * .185);padding-bottom:1rem} .is-xmas .pf-cheek::before{content:none}
+.is-xmas .pf-cheek-pic{width:var(--pic);width:round(down,var(--pic),68px)}
+.xm-hat{position:absolute;width:calc(26 / 68 * 100%);top:calc(-14 / 36 * 100%);pointer-events:none} .xm-hat .px{display:block;width:100%;height:auto}
+.xm-hat-me{left:calc(5 / 68 * 100%)} .xm-hat-her{left:calc(39 / 68 * 100%)}
+.pf-cheek .xm-lights{margin-top:-2px}
+.xm-words{margin:.1rem 0 0;text-align:center;text-wrap:balance;font:700 clamp(1.6rem,2.5vw,2.05rem)/1.25 'Dancing Script',cursive;color:var(--seal)} .xm-words span{display:inline-block}
+/* the snow at the foot of the page, behind the card and the footer's line */
+.xm-ground{position:absolute;z-index:-1;left:0;right:0;bottom:0;height:calc(92 * var(--u));overflow:hidden;pointer-events:none}
+/* and the drifting petals are snow: the same specks, square, white and falling */
+.is-xmas #air span,.is-xmas #air span.pt{width:6px!important;height:6px!important;border-radius:0;background:#fff;animation-direction:reverse;box-shadow:23vw 31vh 0 -1px #fff,-19vw 57vh 0 -1px #fff}
+@media (max-width:560px){.is-xmas{--u:2px}}
+@media (min-width:561px) and (max-width:999px){.is-xmas .profile-main{padding-top:2.9rem}}   /* the bulbs hang clear of the date */

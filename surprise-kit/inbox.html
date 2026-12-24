@@ -8,13 +8,16 @@
 <title>Your letters</title>
 <!-- Documented exception: assets/favicon.svg can't read CSS variables, so it uses approved palette hexes directly. -->
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="js/turn.js"></script>
+<!-- show the page once it has all arrived, desk and all, so a page turn never lands on a bare one -->
+<link rel="expect" href="#air" blocking="render">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="site">
+<script src="js/desk.js"></script>
 <header class="site-header" id="site-header">
   <p class="hdr-brand" id="brand"></p>
   <nav class="hdr-nav" aria-label="Pages">
@@ -34,6 +37,7 @@
   <div class="mb" id="mb">
     <header class="mb-head">
       <h2 id="inbox-heading" tabindex="-1"></h2>
+      <span class="dd mb-dd" data-doodle="swash" aria-hidden="true"></span>
       <p class="mb-sub" id="mb-sub"></p>
       <p class="mb-note" id="mb-note" role="status" aria-live="polite" hidden></p>
     </header>
@@ -42,7 +46,27 @@
 
     <div class="mb-reading">
       <article class="mb-sheet" id="mb-sheet" aria-live="polite">
-        <p class="mb-date" id="mb-date"></p>
+        <div class="mb-sheet-top">
+          <!-- plays this letter again, the way it first arrived (js/cinema.js) -->
+          <button class="mb-replay" id="mb-replay" type="button" hidden></button>
+          <p class="mb-date" id="mb-date"></p>
+        </div>
+        <!-- a new letter waits here under its seal until she opens it herself -->
+        <div class="mb-sealed" id="mb-sealed" hidden>
+          <div class="mb-cover">
+            <span class="mb-cover-letter" aria-hidden="true"></span>
+            <svg class="mb-cover-front" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true">
+              <polygon class="side" points="0,0 50,36 0,64"/><polygon class="side" points="100,0 50,36 100,64"/>
+              <polygon class="foot" points="0,64 44,32.5 50,29.5 56,32.5 100,64"/>
+            </svg>
+            <span class="mb-cover-flap" aria-hidden="true"></span>
+            <button class="mb-bigseal" id="mb-bigseal" type="button"></button>
+            <div class="mb-cover-words">
+              <p class="mb-sealed-text" id="mb-sealed-text"></p>
+              <p class="mb-sealed-hint" id="mb-sealed-hint" aria-hidden="true"></p>
+            </div>
+          </div>
+        </div>
         <div class="mb-body" id="mb-body"></div>
         <!-- only under the love note: what she wrote back to it -->
         <section class="mb-yours" id="mb-yours" hidden>
@@ -60,9 +84,35 @@
   <p class="site-footer-text" id="site-footer-text"></p>
 </footer>
 <div id="air" aria-hidden="true"></div>
+<!-- A letter, played like the opening of a film: the first time she opens a new one, and whenever she plays one
+     again. js/cinema.js runs it; all wording comes from CONFIG.cinema. -->
+<dialog class="cine" id="cine">
+  <div class="cine-dark" aria-hidden="true"></div>
+  <div class="cine-light" aria-hidden="true"></div>
+  <p class="cine-card" aria-hidden="true"><span class="cine-card-small" id="cine-card-small"></span><span class="cine-card-big" id="cine-card-big"></span></p>
+  <article class="cine-paper" id="cine-paper" tabindex="0">
+    <p class="mb-date" id="cine-date"></p>
+    <div class="mb-body cine-body" id="cine-body"></div>
+  </article>
+  <!-- me, holding the flowers out to her, face to face: once the paper is up I come up from behind the bottom bar
+       beside it (.cine-me, js/cinema.js). The same drawing that brings the first letter on memories.html. -->
+  <div class="cine-me">
+    <img class="cine-me-img" id="cine-me" src="assets/me/me-shy.webp" alt="" width="196" height="348">
+    <span class="cine-me-heart" aria-hidden="true"></span><span class="cine-me-heart" aria-hidden="true"></span><span class="cine-me-heart" aria-hidden="true"></span>
+  </div>
+  <div class="cine-bar cine-bar-top" aria-hidden="true"></div>
+  <div class="cine-bar cine-bar-bot" aria-hidden="true"></div>
+  <div class="cine-foot">
+    <p class="cine-hint" id="cine-hint" aria-hidden="true"></p>
+    <button class="cine-close" id="cine-close" type="button"></button>
+  </div>
+  <div class="cine-grain" aria-hidden="true"></div>
+</dialog>
 <script src="js/config.js" defer></script>
 <script src="js/common.js" defer></script>
+<script src="js/motion.js" defer></script>
 <script src="js/api.js" defer></script>
+<script src="js/cinema.js" defer></script>
 <script src="js/inbox.js" defer></script>
 </body>
 </html>

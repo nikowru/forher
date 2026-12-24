@@ -37,10 +37,12 @@
       // YouTube answers unknown ids with a 120px grey stand-in; treat that like a missing thumbnail
       img.addEventListener("load", () => { if (img.naturalWidth <= 120) b.classList.add("no-thumb"); });
       img.addEventListener("error", () => b.classList.add("no-thumb"));
-      img.src = thumb(c.youtubeId);
+      if (/^X*$/i.test(c.youtubeId || "")) b.classList.add("no-thumb"); else img.src = thumb(c.youtubeId);   // X's: a slot still waiting for its clip
       name.className = "name"; name.textContent = c.title;
       when.className = "when"; when.dateTime = c.date; when.textContent = niceDate(c.date);
-      frame.className = "frame"; frame.append(img);
+      frame.className = "frame";
+      const corners = document.createElement("i"); corners.className = "corners"; corners.setAttribute("aria-hidden", "true");
+      frame.append(img, corners);
       b.append(frame, name, when); li.append(b);
       b.addEventListener("click", () => openClip(i));
       return li;

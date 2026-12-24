@@ -37,15 +37,15 @@
   setText("pf-rank-text", P.rank);
   setText("pf-rank-tail", P.rankTail);
   setText("pf-us-label", P.usLabel);
-  setText("pf-us-cap", P.usCaption);
+  setText("pf-cheek-label", P.usLabel);
   setText("pf-tunes-label", P.playlistLabel);
-  setText("pf-sign", P.sign);
   if (S.Compose) S.Compose.bind($("pf-write"));   // writing to me, under her card
-  setText("pf-name-edit", P.nameChange);
-  setText("pf-mood-edit", P.moodChange);
+  face("pf-name-edit", P.nameChange, "pen");
+  face("pf-mood-edit", P.moodChange, "mood");
   setText("pf-name-save", P.secretSave);
   setText("pf-secret-save", P.secretSave);
-  setText("pf-secret-change", P.secretChange);
+  face("pf-secret-change", P.secretChange, "key");
+  face("pf-secret-toggle", P.secretShow, "eye");
   setText("pf-name-input-label", P.editName);
   setText("pf-secret-input-label", P.secretNew);
 
@@ -57,21 +57,155 @@
     rankImg.src = P.rankIcon;
   } else { rankImg.remove(); }
 
-  // ---- the playlist, the same one the music button plays ----
-  (function playlist() {
-    const raw = String(S.SPOTIFY_PLAYLIST || "").trim();
-    const box = $("pf-tunes-embed");
-    if (!raw || !box) { const w = box && box.closest(".pf-tunes"); if (w) w.hidden = true; return; }
-    const m = raw.match(/playlist[/:]([A-Za-z0-9]+)/) || raw.match(/^([A-Za-z0-9]{16,})$/);
-    if (!m) { const w = box.closest(".pf-tunes"); if (w) w.hidden = true; return; }
-    const f = document.createElement("iframe");
-    f.src = "https://open.spotify.com/embed/playlist/" + m[1];
-    // 80 is the compact single-row player. The tall 152 variant lists the tracks, which made the
-    // embed the loudest thing on a letter it is only meant to be enclosed with.
-    f.width = "100%"; f.height = "80"; f.frameBorder = "0"; f.loading = "lazy";
-    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    f.setAttribute("title", P.playlistTitle);
-    box.append(f);
+  // ---- the record player: the songs saved with the site (CONFIG.recordSongs), not a streaming embed ----
+  // S.Music (js/common.js) plays them, the same player as the inbox's songs. The record spins and the arm sits on
+  // it only while a song really plays; tapping the record, or the round button, plays or pauses.
+  (function record() {
+    const wrap = document.querySelector(".pf-tunes"), rec = $("pf-record");
+    const player = S.Music ? S.Music(CONFIG.recordSongs, { noButton: true }) : null;
+    if (!wrap) return;
+    if (!player || !rec) { wrap.hidden = true; return; }
+    const audio = player.audio, play = $("pf-play"), bar = $("pf-now-bar");
+    // "last-night-on-earth.mp3" -> "Last Night On Earth"
+    const name = src => decodeURIComponent(String(src).split("/").pop().replace(/\.[a-z0-9]+$/i, ""))
+      .replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    function paint() {
+      const on = !audio.paused;
+      wrap.classList.toggle("is-playing", on);
+      setText("pf-now-label", on ? P.recordNow : P.recordIdle);
+      setText("pf-now-title", name(audio.currentSrc || audio.src));
+      play.setAttribute("aria-label", on ? P.recordPause : P.recordPlay);
+    }
+    ["play", "pause", "loadstart", "ended"].forEach(t => audio.addEventListener(t, paint));
+    audio.addEventListener("timeupdate", () => {
+      bar.style.setProperty("--p", audio.duration ? (audio.currentTime / audio.duration).toFixed(4) : 0);
+    });
+    const toggle = () => { if (player.playing) player.hush(); else player.start(); };
+    rec.disabled = false;
+    rec.setAttribute("aria-label", P.recordPlay || "");
+    rec.addEventListener("click", toggle);
+    play.addEventListener("click", toggle);
+    $("pf-prev").setAttribute("aria-label", P.recordPrev || "");
+    $("pf-next").setAttribute("aria-label", P.recordNext || "");
+    $("pf-prev").addEventListener("click", () => player.skip(-1));
+    $("pf-next").addEventListener("click", () => player.skip(1));
+    paint();
+  })();
+
+  // ---- her prints: a little stack of polaroids (CONFIG.profile.photos, the first on top) ----
+  // Each print keeps its own small tilt; tapping the stack flicks the top one out and tucks it in at
+  // the back. Order lives in --pos and z-index, never in the DOM, so the move back is a transition.
+  (function stack() {
+    const box = $("pf-snaps"), first = $("pf-photo"), hint = $("pf-snaps-hint");
+    if (!box || !first) return;
+    const list = (P.photos || []).filter(Boolean);
+    if (list[0]) first.src = list[0];
+    box.setAttribute("aria-label", P.photosNext || "");
+    const snaps = [first];
+    list.slice(1).forEach(src => {
+      const img = document.createElement("img");
+      img.className = "pf-photo-img pf-snap"; img.alt = ""; img.width = 640; img.height = 640;
+      img.decoding = "async"; img.src = src;
+      box.insertBefore(img, first);
+      snaps.push(img);
+    });
+    const TILT = [-2.5, 4.5, -5.5, 2.5, -3.5, 5];
+    snaps.forEach((img, i) => img.style.setProperty("--r", TILT[i % TILT.length] + "deg"));
+    let order = snaps.slice(), busy = false; // order[0] is on top
+    const place = () => order.forEach((img, k) => {
+      img.style.setProperty("--pos", k);
+      img.style.zIndex = String(order.length - k);
+      img.classList.toggle("is-top", k === 0);
+    });
+    place();
+    if (snaps.length < 2) { box.disabled = true; return; }
+    if (hint && P.photosHint) { setText("pf-snaps-hint-text", P.photosHint); hint.hidden = false; }
+    box.addEventListener("click", () => {
+      if (busy) return;
+      const top = order[0];
+      order = order.slice(1).concat(top);
+      if (hint) hint.hidden = true; // she has found it
+      if (reduceMotion.matches) { place(); return; }
+      busy = true;
+      top.classList.remove("is-top");
+      top.classList.add("is-flicking");
+      setTimeout(() => { place(); top.classList.remove("is-flicking"); busy = false; }, 300);
+    });
+  })();
+
+  // ---- the days of us, from CONFIG.profile.usSince ----
+  // Counted from her own midnight on that day. The number rolls up from nothing the first time the
+  // counter comes into view; the small line under it ticks every second.
+  (function days() {
+    const box = $("pf-days"), m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(P.usSince || "").trim());
+    if (!box || !m) return;
+    const start = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (Date.now() < start.getTime()) return;
+    const num = $("pf-days-n"), unit = $("pf-days-unit"), clock = $("pf-days-clock");
+    const L = P.daysClock || ["hr", "min", "sec"], pad = v => String(v).padStart(2, "0");
+    const nice = start.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    setText("pf-days-note", String(P.daysNote || "").replace("{date}", nice));
+    let rolling = false;
+    function tick() {
+      let s = Math.floor((Date.now() - start.getTime()) / 1000);
+      const d = Math.floor(s / 86400); s -= d * 86400;
+      const h = Math.floor(s / 3600); s -= h * 3600;
+      const mi = Math.floor(s / 60); s -= mi * 60;
+      clock.textContent = h + " " + L[0] + " \u00b7 " + pad(mi) + " " + L[1] + " \u00b7 " + pad(s) + " " + L[2];
+      unit.textContent = d === 1 ? P.daysUnitOne : P.daysUnit;
+      if (!rolling) num.textContent = String(d);
+      return d;
+    }
+    box.hidden = false;
+    const total = tick();
+    setInterval(tick, 1000);
+    if (reduceMotion.matches || !("IntersectionObserver" in window) || total < 2) return;
+    rolling = true;
+    num.textContent = "0";
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      const t0 = performance.now(), T = 1700;
+      (function step(t) {
+        const k = Math.min(1, (t - t0) / T);
+        num.textContent = String(Math.round(total * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(step); else { rolling = false; tick(); }
+      })(t0);
+    }, { rootMargin: "0px 0px -15% 0px" });
+    io.observe(box);
+  })();
+
+  // ---- my why: a jar of folded notes (CONFIG.profile.whyNotes) ----
+  // Each tap shakes the jar and a note comes up out of it and unfolds; every note comes out once
+  // before any comes round again. The note goes away with its x, Escape, or a tap anywhere else.
+  (function why() {
+    const wrap = $("pf-why"), jar = $("pf-jar"), note = $("pf-why-note"), text = $("pf-why-text"), close = $("pf-why-close");
+    if (!wrap || !jar) return;
+    const notes = (P.whyNotes || []).map(String).filter(t => t.trim());
+    if (!notes.length) { wrap.hidden = true; return; }
+    setText("pf-why-cap", P.whyTitle);
+    jar.setAttribute("aria-label", P.whyTap || P.whyTitle || "");
+    close.setAttribute("aria-label", P.whyClose || "");
+    let bag = [], last = "";
+    function draw() {
+      if (!bag.length) {
+        bag = notes.slice();
+        for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+        if (bag.length > 1 && bag[bag.length - 1] === last) bag.unshift(bag.pop()); // never the same one twice running
+      }
+      return (last = bag.pop());
+    }
+    const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+    jar.addEventListener("click", () => {
+      text.textContent = draw();
+      note.hidden = false;
+      replay(note, "is-out");
+      replay(jar, "is-shaking");
+    });
+    const hide = () => { note.hidden = true; };
+    close.addEventListener("click", () => { hide(); jar.focus(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !note.hidden) { hide(); jar.focus(); } });
+    document.addEventListener("click", e => { if (!note.hidden && !wrap.contains(e.target)) hide(); });
   })();
 
   // ---- her details ----
@@ -86,6 +220,7 @@
     const moodImg = $("pf-mood-img");
     if (a.moodFile) { moodImg.src = a.moodFile; moodImg.hidden = false; } else { moodImg.hidden = true; }
     setText("pf-mood-text", a.moodLabel || a.moodId || "");
+    document.querySelectorAll(".pf-moodbtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === a.moodId)));
 
     const av = $("pf-avatar");
     if (a.avatar) { av.src = a.avatar; } else { av.closest(".pf-badge").hidden = true; }
@@ -117,7 +252,8 @@
     tail.hidden = false;
     val.classList.remove("is-unknown");
     toggle.hidden = false;
-    toggle.textContent = secretShown ? P.secretHide : P.secretShow;
+    toggle.lastChild.textContent = secretShown ? P.secretHide : P.secretShow;
+    toggle.classList.toggle("is-on", secretShown);   // the eye on it opens and closes
     val.textContent = secretShown ? r.secret : "•".repeat(Math.max(6, Math.min(14, r.secret.length)));
     val.classList.toggle("is-masked", !secretShown);
   }
@@ -146,6 +282,52 @@
     });
   });
 
+  // a button of the page: a round chip with a little drawing that says what it does, then the words. Constant markup only.
+  function face(id, words, icon) {
+    const ICONS = {
+      pen: '<path class="i-go" d="M5 15.6 14.7 5.9a2 2 0 0 1 2.9 2.9L7.9 18.5 4 19.4Z"/><path class="i-line" pathLength="1" d="M11.5 19.6H20"/>',
+      mood: '<g class="i-go"><circle cx="12" cy="12" r="8.4"/><path class="i-eye" d="M9 9.2V10.8"/><path class="i-wink" d="M15 9.2V10.8"/><path d="M8.2 14C9.6 16.6 14.4 16.6 15.8 14"/></g>',
+      key: '<g class="i-go"><circle cx="8" cy="12" r="3.9"/><path d="M11.9 12H20.4M17.2 12V15.2M20.4 12V14.4"/></g>',
+      eye: '<g class="i-lid"><path d="M3 12C6.2 6.6 17.8 6.6 21 12C17.8 17.4 6.2 17.4 3 12Z"/><circle cx="12" cy="12" r="2.6"/></g><path class="i-shut" d="M3.6 11C7 15.6 17 15.6 20.4 11M7 14.2 5.6 16.6M12 14.9V17.6M17 14.2 18.4 16.6"/>'
+    };
+    const btn = $(id), chip = document.createElement("span"), said = document.createElement("span");
+    chip.className = "pf-ic"; chip.setAttribute("aria-hidden", "true");
+    chip.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[icon] + '</svg><svg class="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"/></svg>';
+    said.textContent = words || "";
+    btn.dataset.icon = icon;
+    btn.replaceChildren(chip, said);
+  }
+
+  // tapping the word itself does what its button does. The button stays the real control (keyboard, screen readers);
+  // this is only the shortcut a hand expects.
+  [["pf-name", "pf-name-edit"], ["pf-mood-img", "pf-mood-edit"], ["pf-mood-text", "pf-mood-edit"], ["pf-secret-val", "pf-secret-toggle"]].forEach(([word, btn]) => {
+    $(word).classList.add("pf-tap");
+    $(word).addEventListener("click", () => { if (!$(btn).hidden) $(btn).click(); });
+  });
+
+  // saved: the button shrinks to a tick for a moment, and the thing that changed gives a little hop
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const pause = ms => new Promise(r => setTimeout(r, calm.matches ? 0 : ms));
+  function ticked(btn) {
+    if (calm.matches || !S.Motion) return Promise.resolve();
+    return S.Motion.morph(btn, () => { btn.textContent = ""; btn.classList.add("is-done"); }).then(() => pause(420));
+  }
+  function hop(...ids) {
+    if (calm.matches) return;
+    ids.forEach(id => $(id).animate([{ translate: "0 0" }, { translate: "0 -10px", offset: .36 }, { translate: "0 0", offset: .7 }, { translate: "0 -2px", offset: .85 }, { translate: "0 0" }], { duration: 460, easing: "ease-out" }));
+  }
+
+  // the button that opens something, and the thing it opens: the button says which way it is (its drawing hands over
+  // to a cross, style.css), however the thing came to open or close
+  function opens(btn, what) {
+    const say = () => btn.setAttribute("aria-expanded", String(!what.hidden));
+    new MutationObserver(say).observe(what, { attributes: true, attributeFilter: ["hidden"] });
+    say();
+  }
+  opens($("pf-name-edit"), $("pf-nameform"));
+  opens($("pf-mood-edit"), $("pf-mood-pick"));
+  opens($("pf-secret-change"), $("pf-secretform"));
+
   // ---- editing: name ----
   const nameForm = $("pf-nameform");
   $("pf-name-edit").addEventListener("click", () => {
@@ -162,8 +344,7 @@
     Api.updateProfile({ displayName: v }).then(r => {
       busy($("pf-name-save"), false, P.secretSave);
       if (!r.ok) { show(P.saveFailed); return; }
-      nameForm.hidden = true;
-      load();
+      ticked($("pf-name-save")).then(() => { nameForm.hidden = true; busy($("pf-name-save"), false, P.secretSave); return load(); }).then(() => hop("pf-name"));
     });
   });
 
@@ -172,25 +353,32 @@
   pick.replaceChildren(...(S.MOODS || []).map(m => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "pf-moodbtn"; b.dataset.id = m.id;
-    b.setAttribute("aria-label", m.label); b.title = m.label;
+    b.setAttribute("aria-label", m.label); b.setAttribute("aria-pressed", "false");
     if (m.file) {
       const img = document.createElement("img");
-      img.src = m.file; img.alt = ""; img.width = 56; img.height = 56; img.decoding = "async";
+      img.dataset.src = m.file; img.alt = ""; img.width = 56; img.height = 56; img.decoding = "async";
       b.append(img);
     } else { b.textContent = m.emoji || m.label; }
+    const name = document.createElement("span"); name.className = "pf-moodname"; name.textContent = m.label;
+    b.append(name);
     return b;
   }));
   $("pf-mood-edit").addEventListener("click", () => {
     pick.hidden = !pick.hidden;
-    if (!pick.hidden) { const f = pick.querySelector(".pf-moodbtn"); if (f) f.focus(); }
+    // the gifs are a megabyte between them, so they are fetched the first time she opens this, not with the page
+    pick.querySelectorAll("img[data-src]").forEach(i => { i.src = i.dataset.src; delete i.dataset.src; });
+    if (!pick.hidden) { const f = pick.querySelector("[aria-pressed='true']") || pick.querySelector(".pf-moodbtn"); if (f) f.focus(); }
   });
   pick.addEventListener("click", e => {
     const b = e.target.closest(".pf-moodbtn"); if (!b) return;
     clearMsg();
-    Api.updateProfile({ mood: b.dataset.id }).then(r => {
-      if (!r.ok) { show(P.saveFailed); return; }
+    const was = pick.querySelector("[aria-pressed='true']");
+    const mark = on => pick.querySelectorAll(".pf-moodbtn").forEach(x => x.setAttribute("aria-pressed", String(x === on)));
+    mark(b);   // the marker slides to her choice at once (js/motion.js), and goes back if it did not save
+    Promise.all([Api.updateProfile({ mood: b.dataset.id }), pause(520)]).then(([r]) => {
+      if (!r.ok) { mark(was); show(P.saveFailed); return; }
       pick.hidden = true;
-      load();
+      load().then(() => hop("pf-mood-img", "pf-mood-text"));
     });
   });
 
@@ -210,23 +398,27 @@
     Api.changeSecret(v).then(r => {
       busy($("pf-secret-save"), false, P.secretSave);
       if (!r.ok) { show(P.saveFailed); return; }
-      secForm.hidden = true;
-      $("pf-secret-input").value = "";
-      secretShown = false;
-      show(P.secretSaved);
-      load();
+      ticked($("pf-secret-save")).then(() => {
+        secForm.hidden = true;
+        busy($("pf-secret-save"), false, P.secretSave);
+        $("pf-secret-input").value = "";
+        secretShown = false;
+        show(P.secretSaved);
+        return load();
+      }).then(() => hop("pf-secret-val"));
     });
   });
 
   function busy(btn, on, label) {
     btn.disabled = on;
+    btn.classList.remove("is-done");
     if (on) { btn.setAttribute("aria-busy", "true"); btn.textContent = P.saving; }
     else { btn.removeAttribute("aria-busy"); btn.textContent = label || P.secretSave; }
   }
 
   // ---- the tilt ----
   // Only her photo answers the pointer: --rx/--ry/--mx/--my are set here and style.css applies them
-  // to #pf-photo alone, so the print shifts inside its mount while the mount, the stamp and every
+  // to the print on top of the stack alone, so it shifts while the stack, the stamp and every
   // written word stay still. Leaning the whole card took the text with it and read as the page being
   // crooked. Pointer only: this is a flourish, never a way in, and everything is readable at rest.
   (function tilt() {

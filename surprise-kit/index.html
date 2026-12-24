@@ -8,15 +8,19 @@
 <title></title>
 <!-- Documented exception: assets/favicon.svg can't read CSS variables, so it uses approved palette hexes directly. -->
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="js/turn.js"></script>
+<!-- show the page once it has all arrived, desk and all, so a page turn never lands on a bare one -->
+<link rel="expect" href="#air" blocking="render">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="hearts">
-<!-- The gate: sign in on one side, an invitation to sign up on the other. The panel slides across
-     to introduce the other side. All wording comes from CONFIG.welcome / CONFIG.login at runtime. -->
+<script src="js/desk.js"></script>
+<!-- The gate: a letter addressed to her. The envelope (.gate-panel) greets her and carries the way to sign up; the
+     card she signs in on (.gate-form) slides out of its open end. All wording comes from CONFIG.welcome /
+     CONFIG.login at runtime. -->
 <section class="gate" id="gate" aria-labelledby="wl-title">
   <div class="gate-card" id="gate-card">
 
@@ -36,13 +40,19 @@
         <button type="submit" class="su-continue" id="lg-continue"></button>
         <button type="button" class="gate-link" id="lg-forgot" hidden></button>
         <button type="button" class="gate-link" id="lg-reset"></button>
-        <!-- only shown below the fold on narrow screens, where the sliding panel is stacked instead -->
+        <!-- only on narrow screens, where the envelope sits above the card and has less room -->
         <button type="button" class="gate-link gate-swap" id="wl-to-signup-small"></button>
       </form>
     </div>
 
-    <!-- the coloured panel that slides over the form -->
+    <!-- the envelope: a stamp with me on it, a postmark over its edge, and who it is for -->
     <aside class="gate-panel" id="gate-panel" aria-live="polite">
+      <svg class="gate-mark" viewBox="0 0 150 70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="116" cy="35" r="31"/><circle cx="116" cy="35" r="24" stroke-width="1.2"/>
+        <path stroke="none" fill="currentColor" d="M116 48C105 40.5 101 36 101 31C101 27 104 24 108 24C111.500 24 114.500 26 116 29C117.500 26 120.500 24 124 24C128 24 131 27 131 31C131 36 127 40.500 116 48Z"/>
+        <path d="M4 17c11-7 17 7 28 0s17 7 28 0s13 4 20 1M4 29c11-7 17 7 28 0s17 7 28 0s13 4 18 1M4 41c11-7 17 7 28 0s17 7 28 0s13 4 18 1M4 53c11-7 17 7 28 0s17 7 28 0s13 4 20 1"/>
+      </svg>
+      <span class="gate-stamp" aria-hidden="true"><img src="assets/me/me-shy.webp" alt="" width="196" height="348"></span>
       <div class="gate-panel-in">
         <h2 class="gate-panel-title" id="wl-panel-title"></h2>
         <p class="gate-panel-text" id="wl-panel-text"></p>
@@ -74,6 +84,7 @@
 
 <script src="js/config.js" defer></script>
 <script src="js/common.js" defer></script>
+<script src="js/motion.js" defer></script>
 <script src="js/api.js" defer></script>
 <script src="js/welcome.js" defer></script>
 </body>

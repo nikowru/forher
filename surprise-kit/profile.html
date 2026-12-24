@@ -7,12 +7,16 @@
 <title>You</title>
 <meta name="description" content="A little card, just for her.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="js/turn.js"></script>
+<!-- show the page once it has all arrived, desk and all, so a page turn never lands on a bare one -->
+<link rel="expect" href="#air" blocking="render">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Pixelify+Sans:wght@500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="site">
+<script src="js/desk.js"></script>
 <header class="site-header" id="site-header">
   <p class="hdr-brand" id="brand"></p>
   <nav class="hdr-nav" aria-label="Pages">
@@ -32,29 +36,37 @@
        The field labels are still here and still carry the accessible name of each field - they are
        just read, not shown, because the sentence already says what the value is.
 
-       Each changeable detail is one .pf-item: the sentence, then the button that changes it
-       underneath, then whatever that button opens. The buttons sit below their line rather than
-       inside it so they are easy to hit and do not interrupt the sentence as it is read.
-       Nothing on the sheet is underlined - the buttons carry the whole affordance, so an underline
-       can never be mistaken for something clickable.
-       The sheet never moves; only #pf-photo answers the cursor. -->
+       On a laptop it is a scrapbook lying open: .pf-her on the left, .pf-two (the two of us) on the
+       right, a fold between them. On a phone the pages follow each other down one sheet.
+
+       Each changeable detail is one .pf-item: the sentence, the button that changes it beside it
+       (under it where there is no room), then whatever that button opens.
+       Nothing on the sheet is underlined. The buttons carry the whole affordance; tapping the word itself
+       is a shortcut to the same thing.
+       The pages never move once open; only #pf-photo answers the cursor. -->
   <section class="pf" id="pf" aria-labelledby="pf-name">
 
+    <div class="pf-page pf-her">
     <!-- the letter's date -->
     <p class="pf-date" id="pf-since"></p>
 
     <div class="pf-head">
-      <!-- the print that came with it, mounted in its own white border, with the icon she chose at
-           sign-up stamped on it. The mount stays put; the print inside it is the loose part. -->
+      <!-- the prints that came with it: a little taped stack of polaroids (CONFIG.profile.photos),
+           with the icon she chose at sign-up stamped on the corner. js/profile.js adds the prints
+           behind this one; tapping the stack sends the top print to the back. -->
       <figure class="pf-photo">
-        <img class="pf-photo-img" id="pf-photo" src="assets/profile/her-1.jpg" alt="" width="640" height="640">
+        <button class="pf-snaps" type="button" id="pf-snaps">
+          <img class="pf-photo-img pf-snap" id="pf-photo" src="assets/profile/her-1.jpg" alt="" width="640" height="640">
+        </button>
         <span class="pf-badge"><img class="pf-badge-img" id="pf-avatar" alt="" width="56" height="56"></span>
+        <span class="pf-snaps-hint" id="pf-snaps-hint" aria-hidden="true" hidden><span class="dd" data-doodle="arrow"></span><span id="pf-snaps-hint-text"></span></span>
       </figure>
 
       <!-- the salutation: her own name, in her own hand, carrying the top of the page -->
       <div class="pf-salute">
         <p class="pf-sr" id="pf-name-label"></p>
         <h1 class="pf-name" id="pf-name"></h1>
+        <span class="dd pf-name-dd" data-doodle="swash" aria-hidden="true"></span>
         <div class="pf-acts">
           <button class="pf-act" type="button" id="pf-name-edit"></button>
         </div>
@@ -110,29 +122,71 @@
         </p>
       </div>
     </div>
+    <p class="su-msg pf-msg" id="pf-msg" role="status" aria-live="polite" hidden></p>
+    </div>
 
-    <!-- what was enclosed with the letter: the record, and the two of us in pixels -->
+    <div class="pf-page pf-two">
+    <!-- the days of us, counted from CONFIG.profile.usSince: a big number that rolls up the first time
+         she sees it, and a small line under it that ticks. Not there when usSince is empty. -->
+    <div class="pf-days" id="pf-days" hidden>
+      <span class="dd pf-days-dd pf-days-dd-l" data-doodle="spark" aria-hidden="true"></span>
+      <span class="dd pf-days-dd pf-days-dd-r" data-doodle="spark" aria-hidden="true"></span>
+      <p class="pf-days-big"><span class="pf-days-n" id="pf-days-n"></span> <span class="pf-days-unit" id="pf-days-unit"></span></p>
+      <p class="pf-days-clock" id="pf-days-clock" aria-hidden="true"></p>
+      <p class="pf-days-note" id="pf-days-note"></p>
+    </div>
+
+    <!-- what was enclosed with the letter: the record on its player. It plays the songs saved with the site (CONFIG.recordSongs); it spins
+         while one plays, and tapping it plays or pauses. -->
     <div class="pf-enclosed">
       <div class="pf-tunes">
         <p class="pf-lead-in" id="pf-tunes-label"></p>
-        <div class="pf-tunes-embed" id="pf-tunes-embed"></div>
+        <div class="pf-deck">
+          <button class="pf-record" type="button" id="pf-record" disabled>
+            <span class="pf-vinyl" aria-hidden="true"></span>
+            <span class="pf-arm" aria-hidden="true"></span>
+          </button>
+          <div class="pf-now">
+            <p class="pf-now-label" id="pf-now-label"></p>
+            <p class="pf-now-title" id="pf-now-title"></p>
+            <div class="pf-now-bar" id="pf-now-bar"></div>
+            <div class="pf-now-ctl">
+              <button class="pf-ctl" type="button" id="pf-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.2v14H6zM19 5v14L9.2 12z"/></svg></button>
+              <button class="pf-ctl pf-ctl-play" type="button" id="pf-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+              <button class="pf-ctl" type="button" id="pf-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 5H18v14h-2.2zM5 5v14l9.8-7z"/></svg></button>
+            </div>
+          </div>
+        </div>
       </div>
-      <figure class="pf-us">
-        <p class="pf-sr" id="pf-us-label"></p>
-        <img class="pf-us-img" id="pf-us-img" src="assets/profile/us-pixel.png" alt="" width="295" height="520">
-        <figcaption class="pf-us-cap" id="pf-us-cap"></figcaption>
-      </figure>
     </div>
 
-    <p class="pf-sign" id="pf-sign"></p>
-    <p class="su-msg pf-msg" id="pf-msg" role="status" aria-live="polite" hidden></p>
+    <!-- the garden at the foot of the page, as if the paper were torn away there: a big heart in the flowers,
+         me at one side of it and the jar of my whys on a stump at the other, all in pixels. js/garden.js draws it. -->
+    <div class="pf-garden" id="pf-garden">
+      <div class="gd-back" id="gd-back" aria-hidden="true"></div>
+      <figure class="pf-us gd-l">
+        <p class="pf-sr" id="pf-us-label"></p>
+        <img class="pf-us-img" id="pf-us-img" loading="lazy" decoding="async" src="assets/profile/us-pixel.webp" alt="" width="295" height="520">
+      </figure>
+      <div class="pf-why gd-l" id="pf-why">
+        <button class="pf-jar" type="button" id="pf-jar"><span id="gd-jar" aria-hidden="true"></span></button>
+        <div class="gd-stump" id="gd-stump" aria-hidden="true"></div>
+        <p class="pf-why-cap" id="pf-why-cap"></p>
+        <div class="pf-why-note" id="pf-why-note" role="status" hidden>
+          <p class="pf-why-text" id="pf-why-text"></p>
+          <button class="pf-why-close" type="button" id="pf-why-close"><span aria-hidden="true">&times;</span></button>
+        </div>
+      </div>
+      <div class="gd-front" id="gd-front" aria-hidden="true"></div>
+    </div>
+    </div>
 
   </section>
 
   <!-- writing to me, straight from her card (S.Compose in js/common.js, .wr in style.css): me standing beside
        it, glad once she has sent it. The only place she writes to me. -->
   <section class="wr" id="pf-write" aria-labelledby="pf-write-label">
-    <img class="wr-me" id="pf-write-me" src="assets/me/me-proud.png" data-happy="assets/me/me-excited.png" alt="" width="174" height="412">
+    <img class="wr-me" id="pf-write-me" loading="lazy" decoding="async" src="assets/me/me-proud.webp" data-happy="assets/me/me-excited.webp" alt="" width="174" height="412">
     <form class="wr-form" id="pf-write-form" novalidate>
       <label class="wr-label" for="pf-write-text" id="pf-write-label"></label>
       <textarea class="su-input wr-text" id="pf-write-text" rows="5" maxlength="4000"></textarea>
@@ -145,6 +199,16 @@
       <button class="wr-again" type="button" id="pf-write-again"></button>
     </div>
   </section>
+
+  <!-- the last thing on the page: the two of us, cheek to cheek. The first picture is me winking; the second, the
+       same strip with my eye open, is laid over it and lifted off now and then (.pf-cheek in style.css). -->
+  <figure class="pf-cheek">
+    <p class="pf-sr" id="pf-cheek-label"></p>
+    <div class="pf-cheek-pic">
+      <img src="assets/profile/us-wink.png" alt="" width="68" height="36" loading="lazy" decoding="async">
+      <img class="pf-cheek-open" src="assets/profile/us-open.png" alt="" width="68" height="36" loading="lazy" decoding="async">
+    </div>
+  </figure>
 </main>
 
 <footer class="site-footer" id="site-footer">
@@ -154,7 +218,10 @@
 
 <script src="js/config.js" defer></script>
 <script src="js/common.js" defer></script>
+<script src="js/motion.js" defer></script>
 <script src="js/api.js" defer></script>
+<script src="js/garden.js" defer></script>
+<script src="js/christmas.js" defer></script>
 <script src="js/profile.js" defer></script>
 </body>
 </html>

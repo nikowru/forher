@@ -277,6 +277,12 @@
   // ---- shared chrome: header / footer wiring, locked nav, fade-on-navigate ----
   // Everything is guarded by element lookups, so on index.html (no header) it quietly does nothing.
   const FADE_MS = 200; // matches `body.page-leaving` in style.css
+  // A page that sends her straight on (a guard's redirect) cuts the page turn short, and the browser then rejects
+  // the turn's promises. Nothing waits on them, so they are caught here instead of landing in the console as errors.
+  ["pageswap", "pagereveal"].forEach(type => addEventListener(type, e => {
+    const vt = e.viewTransition;
+    if (vt) [vt.ready, vt.finished, vt.updateCallbackDone].forEach(p => { if (p) p.catch(() => {}); });
+  }));
   const reduceMotionQ = matchMedia("(prefers-reduced-motion: reduce)");
   const siteCfg = () => (S.CONFIG && S.CONFIG.site) || {};
   const byId = id => document.getElementById(id);
@@ -288,7 +294,8 @@
     refresh() {
       const c = siteCfg(), cur = currentPage(), labels = c.labels || {};
       navLinks().forEach(({ page, el }) => {
-        if (c.nav && c.nav[page]) el.textContent = c.nav[page];
+        // only when it changes: js/motion.js has split the word into letters, and this runs again and again
+        if (c.nav && c.nav[page] && el.dataset.label !== c.nav[page]) el.textContent = el.dataset.label = c.nav[page];
         const here = page === cur, locked = !Progress.isUnlocked(page) && !here;
         el.classList.toggle("is-current", here);
         if (here) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
@@ -319,8 +326,10 @@
     go(href) {
       if (leaving) return;
       leaving = true;
-      document.body.classList.add("page-leaving");
-      const delay = reduceMotionQ.matches ? 0 : FADE_MS;
+      // where the browser can turn the page itself (@view-transition in style.css), it does that instead of the fade
+      const turn = "onpageswap" in window && !reduceMotionQ.matches;
+      if (!turn) document.body.classList.add("page-leaving");
+      const delay = reduceMotionQ.matches || turn ? 0 : FADE_MS;
       setTimeout(() => { location.assign(href); }, delay);
       // if we are still here a few seconds later (blocked / failed navigation), never stay faded out
       setTimeout(() => Chrome.restore(), delay + 4000);
@@ -391,12 +400,19 @@
         const words = text.value.trim();
         if (!words) { say(W.empty); text.focus(); return; }
         if (!S.Api || !S.Api.sendMessage) { say(W.failed); return; }
-        sending = true; send.disabled = true; send.textContent = W.sending || "";
+        const M = S.Motion;   // js/motion.js; without it the words simply swap
+        const label = s => { send.textContent = s || ""; };
+        const ready = () => { sending = false; send.disabled = false; send.classList.remove("is-flying"); label(W.send); };
+        sending = true; send.disabled = true; send.classList.add("is-flying");
+        if (M) M.morph(send, () => label(W.sending)); else label(W.sending);
         S.Api.sendMessage(words).then(r => {
-          sending = false; send.disabled = false; send.textContent = W.send || "";
           // A dead session has already been sent to the sign-in by js/api.js; anything else only ever says "try again".
-          if (!r || !r.ok) { say(W.failed); return; }
+          if (!r || !r.ok) { ready(); say(W.failed); return false; }
           text.value = ""; say("");
+          return M ? M.sent(send, W.sentTitle).then(() => true) : true;   // the button turns into a tick first
+        }).then(ok => {
+          if (!ok) return;
+          ready();
           form.hidden = true; sent.hidden = false;
           if (me && happy) { me.src = happy; me.alt = W.meHappy || ""; }
           if (me) { me.classList.remove("is-happy"); void me.offsetWidth; me.classList.add("is-happy"); }
@@ -425,6 +441,216 @@
       }
     }
   };
+
+  // ---- flowers: wherever she clicks on empty space a line-drawn flower grows and opens, and petals follow her pointer --
+  // Decoration only. Both layers ignore the pointer, a click on anything she can use or read never plants one, and
+  // neither ever stops a click from doing its job. Colors are the theme's own (--bloom-* and --fl-* in style.css), and
+  // the growing is all CSS (.bl-*). Under reduced motion there is no trail, and a flower simply fades in and out.
+  S.Bloom = (function () {
+    const NS = "http://www.w3.org/2000/svg";
+    const SKIP = "a, button, .pf-tap, input, textarea, select, label, summary, video, iframe, img, dialog, [contenteditable], " +
+      "[role='button'], [role='tab'], [role='dialog'], p, h1, h2, h3, h4, li, .letter, .mb-sheet";
+    const MAX_FLOWERS = 14, MAX_PETALS = 46, LIVE_MS = 3400, GO_MS = 900;
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    let layer = null, canvas = null, ctx = null, w = 0, h = 0, colors = [], line = "";
+
+    function svg(tag, attrs, parent) {
+      const e = document.createElementNS(NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    // one flower in a 60 x 100 box, its stem rooted at the bottom middle; --d on each part is when it starts to grow
+    function flower() {
+      const f = svg("svg", { viewBox: "0 0 60 100", class: "bl-flower", "aria-hidden": "true" });
+      const lean = rnd(-9, 9), top = rnd(30, 38);
+      svg("path", { class: "bl-stem", pathLength: 1, d: `M30 100 C${30 + lean} 78 ${30 - lean} 58 30 ${top + 6}` }, f);
+      [[-1, 76, ".35s"], [1, 63, ".47s"]].forEach(([side, y, d]) => {
+        const g = svg("g", { transform: `translate(30 ${y}) scale(${side} 1)` }, f);
+        svg("path", { class: "bl-leaf", style: `--d:${d}`, d: "M0 0C6-10 16-10 20-6 14-2 6 2 0 0Z" }, g);
+      });
+      const head = svg("g", { class: "bl-" + pick(["a", "a", "b", "c"]), transform: `translate(30 ${top}) scale(1.45) translate(-30 ${-top})` }, f);
+      const petal = (d, rot, delay) => {
+        const g = svg("g", { transform: `rotate(${rot} 30 ${top})` }, head);
+        svg("path", { class: "bl-pet", style: `--d:${delay}s`, d }, g);
+      };
+      const kind = pick(["daisy", "tulip", "blossom"]);
+      if (kind === "daisy") {
+        for (let i = 0; i < 8; i++) petal(`M30 ${top}C26.5 ${top - 4} 27 ${top - 13} 30 ${top - 14}C33 ${top - 13} 33.5 ${top - 4} 30 ${top}Z`, i * 45, 0.7 + i * 0.04);
+        svg("circle", { class: "bl-eye", style: "--d:1.05s", cx: 30, cy: top, r: 3.6 }, head);
+      } else if (kind === "tulip") {
+        petal(`M30 ${top + 8}C20 ${top + 8} 17 ${top - 4} 21 ${top - 11}C25 ${top - 6} 28 ${top} 30 ${top + 8}Z`, 0, 0.7);
+        petal(`M30 ${top + 8}C40 ${top + 8} 43 ${top - 4} 39 ${top - 11}C35 ${top - 6} 32 ${top} 30 ${top + 8}Z`, 0, 0.76);
+        petal(`M30 ${top + 8}C22 ${top + 4} 22 ${top - 9} 30 ${top - 15}C38 ${top - 9} 38 ${top + 4} 30 ${top + 8}Z`, 0, 0.86);
+      } else {
+        for (let i = 0; i < 5; i++) petal(`M30 ${top}C25 ${top - 4} 24.5 ${top - 11} 27.6 ${top - 12.5}L30 ${top - 10}L32.4 ${top - 12.5}C35.5 ${top - 11} 35 ${top - 4} 30 ${top}Z`, i * 72, 0.7 + i * 0.06);
+        svg("circle", { class: "bl-eye", style: "--d:1s", cx: 30, cy: top, r: 2.6 }, head);
+      }
+      return f;
+    }
+    function plant(x, y) {
+      const f = flower(), size = rnd(72, 112);
+      f.style.cssText = `left:${x - size * 0.3}px;top:${y - size}px;width:${size * 0.6}px;height:${size}px;--tilt:${rnd(-8, 8)}deg`;
+      layer.appendChild(f);
+      while (layer.childElementCount > MAX_FLOWERS) layer.firstElementChild.remove();   // the oldest makes way
+      setTimeout(() => { f.classList.add("is-going"); setTimeout(() => f.remove(), GO_MS); }, LIVE_MS);
+    }
+    function onClick(e) {
+      if (e.defaultPrevented || e.button !== 0 || e.detail === 0) return;   // detail 0: a keyboard "click"
+      const t = e.target;
+      if (!t || !t.closest || t.closest(SKIP)) return;
+      const sel = window.getSelection && getSelection();
+      if (sel && String(sel).trim()) return;   // she was selecting words, not tapping
+      plant(e.clientX, e.clientY);
+    }
+
+    // ---- the trail: one canvas, one animation loop that sleeps whenever there is nothing left to draw ----
+    const P = [];
+    let raf = 0, then = 0, last = null;
+    function readColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const get = n => cs.getPropertyValue(n).trim();
+      colors = [get("--bloom-a"), get("--bloom-a"), get("--bloom-b"), get("--bloom-c")].filter(Boolean);
+      line = get("--bloom-line");
+      redCursor(get);
+    }
+    // the cursor: an ordinary arrow, and a pointing hand over anything she can press, in the seal's red
+    // with a cream edge. Drawn here so it takes the theme's colours like everything else (a cursor file
+    // could not). The tip of each is its hotspot, so it aims like a normal cursor. Mouse only (style.css).
+    function redCursor(get) {
+      const fill = get("--seal-hi"), rim = get("--paper"), edge = get("--screen");
+      if (!fill || !rim || !edge) return;
+      const ARROW = "M4 2.5V19.5L8.4 15.4L11.3 21.6L14.2 20.3L11.4 14.2H17.5Z";
+      const HAND = "M9 2.5C8.1 2.5 7.4 3.2 7.4 4.1V12.7L6.2 11.5C5.5 10.8 4.4 10.8 3.8 11.5C3.2 12.1 3.2 13.1 3.8 13.8L8.4 19.2C9.3 20.3 10.6 21 12.1 21H15.5C18.1 21 20.1 18.9 20.1 16.4V11.6C20.1 10.7 19.4 10 18.5 10S16.9 10.7 16.9 11.6V10.8C16.9 9.9 16.2 9.2 15.3 9.2S13.7 9.9 13.7 10.8V10.2C13.7 9.3 13 8.6 12.1 8.6S10.5 9.3 10.5 10.2V4.1C10.5 3.2 9.8 2.5 9 2.5Z";
+      const url = (d, px, hx, hy) => {
+        const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + px + "' height='" + px + "' viewBox='0 0 24 24'>" +
+          "<path d='" + d + "' fill='" + fill + "' stroke='" + edge + "' stroke-opacity='.5' stroke-width='3' stroke-linejoin='round' paint-order='stroke'/>" +
+          "<path d='" + d + "' fill='none' stroke='" + rim + "' stroke-width='1.3' stroke-linejoin='round'/></svg>";
+        const k = px / 24;
+        return "url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\") " + Math.round(hx * k) + " " + Math.round(hy * k) + ", auto";
+      };
+      const root = document.documentElement;
+      root.style.setProperty("--cursor", url(ARROW, 26, 4, 3));
+      root.style.setProperty("--cursor-on", url(HAND, 28, 9, 3));
+      root.classList.add("bl-cursor");
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = innerWidth; h = innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function spawn(x, y, dx, dy) {
+      const p = P.length >= MAX_PETALS ? P.shift() : {};   // the oldest is reused
+      p.x = x; p.y = y; p.vx = dx * 0.02 + rnd(-0.03, 0.03); p.vy = dy * 0.02 + rnd(-0.05, 0.01);
+      p.r = rnd(0, 6.283); p.vr = rnd(-0.004, 0.004); p.s = rnd(4, 7.5); p.age = 0; p.life = rnd(900, 1500);
+      p.c = pick(colors) || "#fff"; p.sway = rnd(0, 6.283);
+      P.push(p);
+      if (!raf) { then = 0; raf = requestAnimationFrame(tick); }
+    }
+    function drawPetal(p, a) {
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(p.s / 10, p.s / 10);
+      ctx.beginPath();
+      ctx.moveTo(0, 10);
+      ctx.bezierCurveTo(-8, 4, -6, -8, -1.5, -9.5);
+      ctx.lineTo(0, -7);
+      ctx.lineTo(1.5, -9.5);
+      ctx.bezierCurveTo(6, -8, 8, 4, 0, 10);
+      ctx.globalAlpha = a; ctx.fillStyle = p.c; ctx.fill();
+      if (line) { ctx.globalAlpha = a * 0.35; ctx.lineWidth = 1.2; ctx.strokeStyle = line; ctx.stroke(); }
+      ctx.restore();
+    }
+    function tick(now) {
+      const dt = then ? Math.min(50, now - then) : 16;
+      then = now;
+      ctx.clearRect(0, 0, w, h);
+      for (let i = P.length - 1; i >= 0; i--) {
+        const p = P[i];
+        p.age += dt;
+        if (p.age >= p.life) { P.splice(i, 1); continue; }
+        p.vy += 0.00012 * dt;   // a little weight, so they settle downwards
+        p.vx *= 0.985; p.sway += dt * 0.004;
+        p.x += (p.vx + Math.sin(p.sway) * 0.02) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+        const k = p.age / p.life;
+        drawPetal(p, Math.min(1, k * 6) * (1 - k) * 0.9);
+      }
+      raf = P.length ? requestAnimationFrame(tick) : 0;
+    }
+    function onMove(e) {
+      if (!e.isPrimary || !canvas.isConnected) return;
+      const x = e.clientX, y = e.clientY;
+      if (!last) { last = { x, y }; return; }
+      const dx = x - last.x, dy = y - last.y, d = Math.hypot(dx, dy);
+      if (d > 240) { last = { x, y }; return; }   // a jump (back into the window, a new touch): no streak across it
+      if (d < (e.pointerType === "touch" ? 22 : 14)) return;   // one petal per stretch of movement, not per event
+      last = { x, y };
+      spawn(x, y, dx, dy);
+    }
+
+    return {
+      init() {
+        if (layer) return;
+        layer = document.createElement("div");
+        layer.className = "bl-layer"; layer.setAttribute("aria-hidden", "true");
+        document.body.appendChild(layer);
+        document.addEventListener("click", onClick);
+        canvas = document.createElement("canvas");
+        canvas.className = "bl-trail"; canvas.setAttribute("aria-hidden", "true");
+        ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        readColors();
+        // the colors follow the theme: the toggle sets data-theme, and with no saved choice the system decides
+        new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+        sysDark.addEventListener("change", readColors);
+        const motion = () => {
+          if (reduceMotionQ.matches) { canvas.remove(); P.length = 0; last = null; }
+          else if (!canvas.isConnected) { document.body.appendChild(canvas); fit(); }
+        };
+        reduceMotionQ.addEventListener("change", motion);
+        motion();
+        addEventListener("resize", () => { if (canvas.isConnected) fit(); });
+        addEventListener("pointermove", onMove, { passive: true });
+        document.documentElement.addEventListener("pointerleave", () => { last = null; });
+      },
+      // the trail goes where she is looking: into a modal dialog while it is open (the film), back to the page after
+      host(el) {
+        if (!canvas || reduceMotionQ.matches) return;
+        (el || document.body).appendChild(canvas);
+        last = null;
+      }
+    };
+  })();
+
+  // ---- doodles: little pen drawings that draw themselves once they come into view ----------------
+  // <span class="dd" data-doodle="swash" aria-hidden="true"></span> anywhere on a page; the shapes live here,
+  // their size, colour and drawing in style.css (.dd). Constant markup only - nothing she typed goes in.
+  S.Doodle = (function () {
+    const SHAPES = {
+      swash: ["0 0 220 30", ["M4 21C40 7 80 4 122 12S192 27 216 8"]],
+      heart: ["0 0 40 36", ["M20 33C6 22 2 15 3 9C4 3 12 1 16 5C18 7 19 9 20 11C21 8 24 3 30 3C37 4 39 12 35 19C32 24 27 28 20 33"]],
+      spark: ["0 0 32 32", ["M16 2C17 11 21 15 30 16C21 17 17 21 16 30C15 21 11 17 2 16C11 15 15 11 16 2"]],
+      arrow: ["0 0 60 44", ["M56 6C40 2 18 6 10 24C8 29 8 33 9 38", "M3 31L9 39L16 31"]]
+    };
+    return {
+      init() {
+        const els = document.querySelectorAll("[data-doodle]:not(.dd-on)");
+        if (!els.length) return;
+        const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add("is-drawn"); io.unobserve(e.target); }
+        }), { rootMargin: "0px 0px -8% 0px" }) : null;
+        els.forEach(el => {
+          const s = SHAPES[el.dataset.doodle];
+          if (!s) return;
+          el.classList.add("dd-on");
+          el.innerHTML = '<svg viewBox="' + s[0] + '" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+            s[1].map((d, i) => '<path pathLength="1" style="--k:' + i + '" d="' + d + '"/>').join("") + "</svg>";
+          if (io) io.observe(el); else el.classList.add("is-drawn");
+        });
+      }
+    };
+  })();
 
   // resume after a navigation: a saved record means a track was playing on the previous page
   // ---- the music panel: the Spotify playlist, reachable from every page ---------------------
@@ -537,8 +763,8 @@
       btn.classList.toggle("is-playing", playing);
       btn.setAttribute("aria-label", label); btn.title = label;
     }
-    function button() {   // made at the first play, when the header is certainly there
-      if (btn) return;
+    function button() {   // made at the first play, when the header is certainly there (not with opts.noButton)
+      if (btn || opts.noButton) return;
       const actions = byId("hdr-actions") || document.querySelector(".hdr-actions");
       if (!actions) return;
       btn = document.createElement("button");
@@ -570,7 +796,7 @@
       ["click", "keydown"].forEach(type => window[on ? "addEventListener" : "removeEventListener"](type, onFirstTouch, true));
     }
 
-    audio.preload = "auto";
+    audio.preload = "metadata";   // its length and name, and that it is there; the song itself (6-12 MB) only once it plays
     ["play", "pause"].forEach(type => audio.addEventListener(type, paint));
     // the next song straight after this one; after the last, it rests (and the button plays it all again)
     audio.addEventListener("ended", () => {
@@ -594,8 +820,11 @@
         return play().then(ok => { if (!ok) untilTouched(true); return ok; });
       },
       hush,
+      // another song in the list, playing: step 1 = the next, -1 = the one before, going round at either end
+      skip(step) { load((at + step + order.length) % order.length); return play(); },
       get playing() { return !audio.paused; },
-      get button() { return btn; }
+      get button() { return btn; },
+      get audio() { return audio; }   // to read from (title, progress); play and pause through the calls above
     };
   };
 
@@ -603,7 +832,7 @@
     initChrome();
     S.Air.init();
     // admin.html carries data-backoffice: no music button there, nothing that marks it as her site
-    if (!document.body.hasAttribute("data-backoffice")) Tunes.build();
+    if (!document.body.hasAttribute("data-backoffice")) { Tunes.build(); S.Bloom.init(); S.Doodle.init(); }
     // The badge's real count needs js/api.js, which loads after this file. Every deferred script has run by
     // DOMContentLoaded, so ask then; on a page with no inbox button there is nothing to count for.
     if (byId("hdr-inbox")) {
